@@ -40,13 +40,13 @@ All design documents, sprites, maps, and curated audio were imported cleanly via
 - **Title:** `POKÉMON AETHERIA`
 - **Opening Prologue:** 7-scene introduction led by **Professor Dito** (introverted, calm, mysterious male professor), ending in the player's bedroom in Verdant Town (`Pokemon_Aetheria_Professor_Dito_Opening_Prologue.pdf`).
 - **Main Conflict:** **Alvaro**, leader of antagonist organization **Shattered**, seeks the **Ancient Relic** which can deactivate atmospheric activity—preventing **Rayquaza** from descending to maintain Aetheria's sky balance (`Pokemon_Aetheria_Storyline_English.pdf`).
+- **Elite Four (Creator-Confirmed Original Names — Never Change):** **Pieter** (Fire), **Rico** (Dark), **Yerikho** (Steel), **Esther** (Fairy).
 - **Gameplay Pillars:** Max Level **100** (never 101), all 6 classic Pokémon EXP curves, **mandatory EXP ALL without splitting EXP**, **Dynamic Trainer Levels** with story/area bounds & fixed-level exceptions, **actual playable 2v2 Double Battles** (Verdant Gym Leaders Kenny & Eci + opening Partner Double Battle with Professor Dito), Indonesian default dialogue + full English UI translation.
 
 ### Documented Conflicts / Unresolved Items (Flagged — Not Silently Invented)
 1. **Steel Music Track Assignment (`Vs-Steel-GYM.mp3`)**: Still **unresolved** (`proposed_pending_creator_approval` for Elite Four Steel specialist Yerikho / Iron Citadel). Not finalized without creator approval.
 2. **Verdant Town BGM (`bw-nuvema-town-placeholder.mp3`)**: Explicitly marked `placeholder` pending final creator track choice.
 3. **Gym 2 vs. Gym 6 Leader Name**: Both Dunecrest (Ground) and Frostpeak (Ice) list `Fidel` in the Gym PDF (`00`); flagged for creator confirmation before Chapter 2–6 implementation.
-4. **Elite Four Naming**: `Pokemon_Aetheria_Storyline_English.pdf` and the Gym/League PDF use dual naming pairs (`Pieter / Pyra`, `Rico / Umbra`, `Yerikho / Ferrum`, `Esther / Seraphine`); preserved as an explicit note rather than picking one arbitrarily.
 
 ---
 

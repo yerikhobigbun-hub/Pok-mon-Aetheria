@@ -7,12 +7,13 @@
 - **Opening Prologue Professor:** **Professor Dito** (male, calm, introverted, mysterious researcher of Pokémon and atmospheric anomalies).
 - **Main Antagonist:** **Alvaro**, leader of **Shattered**, seeking the **Ancient Relic** to control the sky.
 - **Core Conflict:** The Ancient Relic can deactivate atmospheric activity; atmospheric disruption prevents **Rayquaza** from descending. Rayquaza is central to the main story conflict.
+- **Elite Four Canonical Names (Confirmed by Creator — Never Rename):** **Pieter** (Fire), **Rico** (Dark), **Yerikho** (Steel), **Esther** (Fairy).
 - **Language Policy:** Player-facing dialogue defaults to **Indonesian (`id`)**, with full live toggle to **English (`en`)** in Settings via centralized translation dictionaries (`src/i18n/`).
 
 ### Explicitly Unresolved / Pending Creator Approval
 - **Steel Track (`Vs-Steel-GYM.mp3`)**: Marked `proposed_pending_creator_approval` (proposed for Elite Four Steel specialist Yerikho / Iron Citadel).
 - **Verdant Town Theme**: Marked `placeholder` (`bw-nuvema-town-placeholder.mp3`).
-- **Gym 2 / Gym 6 Shared Name (`Fidel`) & Elite Four Dual Naming**: Documented in `PROJECT_AUDIT.md` awaiting creator decision.
+- **Gym 2 / Gym 6 Shared Name (`Fidel`)**: Documented in `PROJECT_AUDIT.md` awaiting creator decision.
 
 ---
 
