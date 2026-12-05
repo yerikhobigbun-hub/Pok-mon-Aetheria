@@ -1,7 +1,7 @@
 export const ID_STRINGS = {
   // Title & Menus
   gameTitle: 'POKÉMON AETHERIA',
-  gameSubtitle: 'Legenda Di Atas Awan • v0.5.0',
+  gameSubtitle: 'Legenda Di Atas Awan • v0.6.0 (All 8 Gyms & League)',
   newGame: 'Permainan Baru',
   continueGame: 'Lanjutkan',
   settings: 'Pengaturan',
@@ -46,7 +46,9 @@ export const ID_STRINGS = {
   questChallengeGym: 'Tantang Kenny & Eci di Verdant Gym (Pertarungan Ganda)',
   questExploreDunecrest: 'Lanjut ke utara Everlight Plains menuju Dunecrest City (Gym ke-2)',
   questChallengeDunecrestGym: 'Tantang Pemimpin Gym Fidel di Dunecrest Gym (Ground)',
-  questDemoComplete: 'Verdant & Dune Badge diraih! Latih timmu, kelola PC Box, atau tantang ulang pelatih.',
+  questAllGymsProgress: 'Kumpulkan seluruh 8 Lencana Gym Aetheria ({count}/8) lalu tantang Liga Pokémon!',
+  questChallengeLeague: 'Seluruh 8 Lencana terkumpul! Tantang Elite Four (Pieter, Rico, Yerikho, Esther) & Champion!',
+  questDemoComplete: 'Juara Aetheria! Kunjungi Skybound Pillar untuk menemui Rayquaza atau tantang ulang Gym.',
   needStarterWarning: 'Profesor Dito menunggumu di Laboratorium! Pilih Pokémon pertamamu terlebih dahulu sebelum pergi jauh.',
   healerRestored: 'Perawat: Pokémon milikmu telah pulih sepenuhnya! Semoga perjalananmu di Aetheria lancar.',
   starterTableTitle: 'Pilih Pokémon Pertamamu',
@@ -141,6 +143,12 @@ export const ID_STRINGS = {
   evolvedMsg: 'Selamat! {from} berevolusi menjadi {to}!',
   badgeEarnedMsg: 'Kamu menerima Verdant Badge dari Kenny & Eci!',
   duneBadgeEarnedMsg: 'Kamu menerima Dune Badge dari Pemimpin Gym Fidel!',
+  genericBadgeEarnedMsg: 'Selamat! Kamu menerima {badge}!',
+  championVictoryMsg: 'Selamat! Kamu kini adalah Juara Liga Pokémon Aetheria! Skybound Pillar kini terbuka!',
+  rayquazaEncounterMsg: 'Langit terbuka lebar! Rayquaza penjaga langit Aetheria turun dari balik awan!',
+  fastTravelHeading: 'Terbang Cepat (Fast Travel ke 8 Gym & Liga)',
+  fastTravelNeedStarter: 'Pilih Pokémon pertamamu di Lab Profesor Dito sebelum menggunakan Terbang Cepat!',
+  fastTravelArrivedToast: 'Tiba di {dest}!',
   continuePrompt: 'Tekan Enter / A untuk lanjut',
 
   // Shop, PC Box & Rematch (v0.5.0)

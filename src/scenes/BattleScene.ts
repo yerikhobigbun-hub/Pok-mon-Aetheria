@@ -72,6 +72,8 @@ export class BattleScene extends Phaser.Scene {
     // Play appropriate canon/fanmade battle track
     if (trainer) {
       audioManager.playBgm(trainer.bgmTrackId);
+    } else if (this.initData.wildPokemon?.speciesId === 'rayquaza') {
+      audioManager.playBgm('fan_vs_legendary');
     } else {
       audioManager.playBgm('bw_wild_battle');
     }
@@ -141,6 +143,62 @@ export class BattleScene extends Phaser.Scene {
           },
         });
       }
+    } else if (trainerId === 'solaris_gym_william') {
+      g.fillGradientStyle(0x0f172a, 0x1e3a8a, 0x1d4ed8, 0x0f172a, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0x334155, 0.95);
+      g.fillRect(0, 270, width, height - 270);
+      g.fillStyle(0xfacc15, 0.35);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'coralbay_gym_arel') {
+      g.fillGradientStyle(0x0c4a6e, 0x0284c7, 0x38bdf8, 0x0369a1, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0x0ea5e9, 0.9);
+      g.fillRect(0, 270, width, height - 270);
+      g.fillStyle(0x7dd3fc, 0.85);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'nocturne_gym_dion' || trainerId === 'e4_rico') {
+      g.fillGradientStyle(0x1e1035, 0x3b0764, 0x581c87, 0x0f0720, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0x3b2358, 0.9);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'frostpeak_gym_fidel') {
+      g.fillGradientStyle(0x1e3a5f, 0x38bdf8, 0xbae6fd, 0xe0f2fe, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0xe0f2fe, 0.95);
+      g.fillRect(0, 270, width, height - 270);
+      g.fillStyle(0x93c5fd, 0.85);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'hanamori_gym_cessa' || trainerId === 'e4_esther') {
+      g.fillGradientStyle(0x4a1d6a, 0x9d174d, 0xf472b6, 0x581c87, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0xfbcfe8, 0.65);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'e4_pieter') {
+      g.fillGradientStyle(0x450a0a, 0x991b1b, 0xea580c, 0x431407, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0xf97316, 0.55);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'e4_yerikho') {
+      g.fillGradientStyle(0x1e293b, 0x475569, 0x94a3b8, 0x0f172a, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0x64748b, 0.92);
+      g.fillRect(0, 270, width, height - 270);
+      g.fillStyle(0xcbd5e1, 0.85);
+      g.fillEllipse(width * 0.72, 232, 310, 78);
+      g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'kingsguard_gym_levin' || trainerId === 'aetheria_champion') {
+      g.fillGradientStyle(0x172554, 0x312e81, 0x4f46e5, 0x1e1b4b, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0xeab308, 0.4);
+      g.fillEllipse(width * 0.72, 232, 320, 82);
+      g.fillEllipse(width * 0.28, 382, 350, 90);
     } else if (trainerId === 'verdant_gym_kenny_eci') {
       // Verdant Gym Grassy Terrain Arena
       g.fillGradientStyle(0x164e34, 0x1d6b45, 0x3b8c52, 0x1a472d, 1);
@@ -220,6 +278,25 @@ export class BattleScene extends Phaser.Scene {
 
     if (trainerId === 'dunecrest_gym_fidel' && this.textures.exists('fidel_chibi')) {
       this.add.image(width - 78, 174, 'fidel_chibi').setScale(0.75).setAlpha(0.92).setDepth(4);
+    }
+
+    // Generic opponent portrait for Gyms 3-8, Elite Four (Pieter, Rico, Yerikho, Esther), and Champion
+    const genericLeaders: Record<string, string> = {
+      solaris_gym_william: 'william_chibi',
+      coralbay_gym_arel: 'arel_chibi',
+      nocturne_gym_dion: 'dion_chibi',
+      frostpeak_gym_fidel: 'fidel_chibi',
+      hanamori_gym_cessa: 'cessa_chibi',
+      kingsguard_gym_levin: 'levin_chibi',
+      e4_pieter: 'pieter_chibi',
+      e4_rico: 'rico_chibi',
+      e4_yerikho: 'yerikho_chibi',
+      e4_esther: 'esther_chibi',
+      aetheria_champion: 'champion_chibi',
+    };
+    const leaderTex = trainerId ? genericLeaders[trainerId] : undefined;
+    if (leaderTex && this.textures.exists(leaderTex)) {
+      this.add.image(width - 78, 174, leaderTex).setScale(0.75).setAlpha(0.92).setDepth(4);
     }
   }
 
@@ -738,22 +815,35 @@ export class BattleScene extends Phaser.Scene {
         if (trainer.id === 'shattered_lab_raid') st.storyFlags.ditoOpeningBattleDone = true;
         if (trainer.id === 'rival_michael_route1') st.storyFlags.michaelRoute1BattleDone = true;
         if (trainer.id === 'alvaro_route1') st.storyFlags.alvaroRoute1EncounterDone = true;
-        if (trainer.id === 'verdant_gym_kenny_eci') {
-          st.storyFlags.verdantGymDefeated = true;
-          if (!st.badges.includes('Verdant Badge')) {
-            st.badges.push('Verdant Badge');
-            lines.push(t('badgeEarnedMsg'));
-          }
-        }
+        const badgeMap: Record<string, { badgeName: string; flag: keyof typeof st.storyFlags }> = {
+          verdant_gym_kenny_eci: { badgeName: 'Verdant Badge', flag: 'verdantGymDefeated' },
+          dunecrest_gym_fidel: { badgeName: 'Dune Badge', flag: 'dunecrestGymDefeated' },
+          solaris_gym_william: { badgeName: 'Solar Badge', flag: 'solarisGymDefeated' },
+          coralbay_gym_arel: { badgeName: 'Coral Badge', flag: 'coralbayGymDefeated' },
+          nocturne_gym_dion: { badgeName: 'Phantom Badge', flag: 'nocturneGymDefeated' },
+          frostpeak_gym_fidel: { badgeName: 'Frost Badge', flag: 'frostpeakGymDefeated' },
+          hanamori_gym_cessa: { badgeName: 'Mind Badge', flag: 'hanamoriGymDefeated' },
+          kingsguard_gym_levin: { badgeName: 'Royal Badge', flag: 'kingsguardGymDefeated' },
+        };
+
         if (trainer.id === 'shattered_plains_scout') {
           st.storyFlags.shatteredPlainsDone = true;
         }
-        if (trainer.id === 'dunecrest_gym_fidel') {
-          st.storyFlags.dunecrestGymDefeated = true;
-          if (!st.badges.includes('Dune Badge')) {
-            st.badges.push('Dune Badge');
-            lines.push(t('duneBadgeEarnedMsg'));
+        const gymAward = badgeMap[trainer.id];
+        if (gymAward) {
+          (st.storyFlags as unknown as Record<string, boolean>)[gymAward.flag] = true;
+          if (!st.badges.includes(gymAward.badgeName)) {
+            st.badges.push(gymAward.badgeName);
+            lines.push(t('genericBadgeEarnedMsg', { badge: gymAward.badgeName }));
           }
+        }
+        if (trainer.id === 'e4_pieter') st.storyFlags.e4PieterDefeated = true;
+        if (trainer.id === 'e4_rico') st.storyFlags.e4RicoDefeated = true;
+        if (trainer.id === 'e4_yerikho') st.storyFlags.e4YerikhoDefeated = true;
+        if (trainer.id === 'e4_esther') st.storyFlags.e4EstherDefeated = true;
+        if (trainer.id === 'aetheria_champion') {
+          st.storyFlags.championDefeated = true;
+          lines.push(t('championVictoryMsg'));
         }
       }
     } else if (this.engine.outcome === 'caught' && this.engine.capturedPokemon) {

@@ -1,5 +1,23 @@
 # Changelog — POKÉMON AETHERIA
 
+## [v0.6.0] — 2026-12-04
+### Fixed
+- **Live Preview Canvas Collapse & Unstyled Controls Bug:** Unified `index.html`, `src/style.css`, and `src/systems/inputBridge.ts` to use matching `#game-shell`, `#game-container` (`position: fixed; inset: 0; height: 100dvh;`), and `#touch-controls.hidden`, preventing the Phaser `<canvas>` from collapsing to `0px` and hiding touch controls until active gameplay.
+
+### Added
+- **Complete 8-Gym Region, Pokémon League & Skybound Pillar Finale (14 New Connected Maps → 22 Total):**
+  - **Gym 3 — Solaris City & Solaris Gym** (`solaris_city`, `solaris_gym`): Electric Gym led by **William** (`Solar Badge`, `Vs-Electric-GYM.mp3`, Electric Terrain).
+  - **Gym 4 — Coralbay City & Coralbay Gym** (`coralbay_city`, `coralbay_gym`): Water Gym led by **Arel** (`Coral Badge`, Rain).
+  - **Gym 5 — Nocturne City & Nocturne Gym** (`nocturne_city`, `nocturne_gym`): Ghost Gym led by **Dion** (`Phantom Badge`, `Nocturne-Hollowmist-city.mp3`).
+  - **Gym 6 — Frostpeak City & Frostpeak Gym** (`frostpeak_city`, `frostpeak_gym`): Ice Gym led by **Fidel** (`Frost Badge`, `Vs-Ice-GYM.mp3`, Snow).
+  - **Gym 7 — Hanamori City & Hanamori Gym** (`hanamori_city`, `hanamori_gym`): Psychic Gym led by **Cessa** (`Mind Badge`, `Vs-Physic-GYM.mp3`, Psychic Terrain).
+  - **Gym 8 — Kingsguard City & Kingsguard Gym** (`kingsguard_city`, `kingsguard_gym`): Dragon Gym led by **Levin** (`Royal Badge`).
+  - **Aetheria Pokémon League** (`aetheria_league`): Canonical **Elite Four — Pieter (Fire), Rico (Dark), Yerikho (Steel), Esther (Fairy)** + **Champion Aetheria** (`Vs-ELITEFOURCHAMPION.mp3`).
+  - **Skybound Pillar** (`skybound_pillar`): Legendary **Rayquaza (Lv. 70)** finale encounter (`Vs-LAGENDARY.mp3`).
+- **Region Map Fast Travel (Fly):** Open the Region Map (`M` / Peta) to fast-travel directly to any of the 8 Gym Cities, the Pokémon League, or Skybound Pillar once you have chosen your starter Pokémon.
+- **Expanded Roster & Sprites:** 38 playable Pokémon species (`public/assets/sprites/pokemon/`), 21 character sprite sets (`public/assets/sprites/characters/`), 12 new moves, and 208/208 verified asset paths (`missing=0`).
+- **Automated Tests:** Expanded Vitest suite to **6 files / 20 tests passing** (`tests/allGymsAndLeague.test.ts` verifies all 8 Badges, canonical Elite Four names Pieter/Rico/Yerikho/Esther, Champion, Rayquaza, and all map warps & Fast Travel destinations).
+
 ## [v0.5.0] — 2026-12-04
 ### Added
 - **Chapter 2 — Beneath the Earth (3 New Connected Maps → 8 Total):**

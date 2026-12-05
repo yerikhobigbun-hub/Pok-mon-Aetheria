@@ -1,6 +1,6 @@
 # POKÉMON AETHERIA — Project Status
 
-**Current Version:** `v0.5.0` (Chapter 1 + Chapter 2 Playable — Verdant Town through Dunecrest Gym)  
+**Current Version:** `v0.6.0` (Complete 8 Gyms + Canonical Elite Four + Champion + Rayquaza + Live Preview Fix)  
 **Date:** 2026-12-04  
 **Branch:** `arena/6208c729-pok-mon-aetheria`
 
@@ -19,9 +19,10 @@
 - [x] **Part 9 — Documentation & Android CI Workflow:** Updated all master docs and added `.github/workflows/android-apk.yml` + `BUILD_ANDROID_GITHUB.md`.
 
 - [x] **v0.5.0 Chapter 2 Expansion:** Added Everlight Plains, Dunecrest City, Dunecrest Gym (Ground Leader Fidel, Sandstorm weather, `Vs-Ground-GYM.mp3`, Dune Badge), 5 Dunecrest Pokémon (`trapinch`, `hippopotas`, `numel`, `baltoy`, `krokorok`), Poké Mart Shop, PC Box Storage UI, Trainer Rematch mode, and elemental battle VFX.
+- [x] **v0.6.0 Complete 8 Gyms + League + Preview Fix:** Fixed collapsed Phaser canvas & unstyled mobile controls in preview (`index.html`/`src/style.css`); implemented Gyms 3–8 (Solaris/William, Coralbay/Arel, Nocturne/Dion, Frostpeak/Fidel, Hanamori/Cessa, Kingsguard/Levin), Aetheria Pokémon League (**Pieter, Rico, Yerikho, Esther**, Champion), Skybound Pillar (**Rayquaza Lv. 70**), Region Map Fast Travel, 38 Pokémon sprites, and 21 character sprite sets (208/208 assets verified).
 
 ## Verification Summary
-- `npm test`: **5 test files passed, 17 tests passed**
+- `npm test`: **6 test files passed, 20 tests passed**
 - `npm run typecheck`: **0 errors**
 - `npm run build`: **Succeeded (`dist/` built cleanly)**
 - **Android APK Note:** This sandbox does not have Android SDK/Gradle installed locally, so no local APK binary is claimed; GitHub Actions workflow `.github/workflows/android-apk.yml` is configured to build & upload the Capacitor 7 Android APK on GitHub runners.

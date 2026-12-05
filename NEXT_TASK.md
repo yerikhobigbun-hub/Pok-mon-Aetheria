@@ -1,13 +1,14 @@
-# POKÉMON AETHERIA — Next Tasks
+# POKÉMON AETHERIA — Next Task Plan (`v0.7.0` Story Polish & Gym Puzzles)
 
-## Immediate Creator Decisions Needed
-1. **Confirm Steel Track Assignment (`Vs-Steel-GYM.mp3`)**: Currently marked `proposed_pending_creator_approval` for Elite Four Steel specialist **Yerikho** / Iron Citadel.
-2. **Confirm Verdant Town BGM**: Currently using `bw-nuvema-town-placeholder.mp3` (`placeholder`).
-3. **Resolve Gym 2 / Gym 6 Leader Naming**: Confirm whether Dunecrest (Ground) and Frostpeak (Ice) should share the name `Fidel` or receive distinct names.
-- *(Resolved)* **Elite Four Canonical Names:** Confirmed as original names **Pieter** (Fire), **Rico** (Dark), **Yerikho** (Steel), **Esther** (Fairy) — never rename.
+## Completed (`v0.4.0` → `v0.6.0`)
+- **`v0.4.0`**: Full Prologue + Chapter 1 (Verdant Town, Prof. Dito, Alvaro, Michael, Kenny & Eci Grass Double Gym, Bilingual ID/EN, 3 Save Slots, Android APK CI).
+- **`v0.5.0`**: Chapter 2 (Everlight Plains, Dunecrest City, Fidel Ground Gym, Sandstorm, Poké Mart, PC Box Storage, Trainer Rematches, Elemental VFX).
+- **`v0.6.0`**: Fixed live preview layout/canvas collapse + Complete **8 Gyms** (Verdant, Dunecrest, Solaris, Coralbay, Nocturne, Frostpeak, Hanamori, Kingsguard) + **Canonical Elite Four (Pieter, Rico, Yerikho, Esther)** + **Champion Aetheria** + **Skybound Pillar Rayquaza** + **Region Map Fast Travel**.
 
-## Next Development Milestone (`v0.6.0`)
-1. Open Pull Request & run `.github/workflows/android-apk.yml` on GitHub Actions to produce the downloadable Android `app-debug.apk`.
-2. Add **Chapter 3 — Solaris City (Gym 3 — Electric, Leader William)** using `Vs-Electric-GYM.mp3` and Electric Terrain mechanics.
-3. Add **Pokédex Seen/Caught Viewer** modal in HUD displaying sprite, types, and bilingual lore descriptions for all 22+ species.
-4. Expand **Professor Dito & Alvaro Chapter 2 cutscene** after defeating Fidel (sending Dunecrest mineral samples back to Professor Dito's Lab).
+## Recommended Next Milestone (`v0.7.0`)
+1. **Multi-Chapter Visual Novel Cutscenes**: Add scripted Team Shattered Sky confrontations across Solaris, Nocturne, Frostpeak, and Skybound Pillar starring Prof. Dito and Alvaro.
+2. **Interactive Gym Puzzles & Sub-Trainers**: Add electric circuit switches (Solaris), ice slide floors (Frostpeak), teleporter pads (Hanamori), and optional Gym Trainers inside Gyms 3–8.
+3. **Move Replacement UI & Pokédex Tracker**: Let players pick which move to forget on level-up when learning a 5th move, plus an in-game Pokédex viewer tracking all 38+ species seen/caught.
+4. **Pending Creator Audio/Canon Confirmations**:
+   - Confirm whether `Vs-Steel-GYM.mp3` should be assigned to **Elite Four Yerikho (Steel)** or a bonus Steel battle.
+   - Confirm whether Gym 2 (Ground) & Gym 6 (Ice) sharing the name **Fidel** is an intentional recurring twin-specialty leader.

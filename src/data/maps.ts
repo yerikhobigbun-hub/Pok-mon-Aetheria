@@ -1,3 +1,5 @@
+import { LEAGUE_AND_GYM_MAPS } from './leagueMaps';
+
 export type TileKind =
   | 'grass'
   | 'tall_grass'
@@ -9,14 +11,21 @@ export type TileKind =
   | 'floor_lab'
   | 'floor_gym'
   | 'floor_sand'
+  | 'floor_ice'
+  | 'floor_dark'
+  | 'floor_marble'
   | 'sand'
+  | 'snow'
   | 'sandstone'
+  | 'ice_wall'
+  | 'castle_wall'
   | 'cactus'
   | 'door'
   | 'roof_red'
   | 'roof_blue'
   | 'roof_green'
   | 'roof_amber'
+  | 'roof_purple'
   | 'carpet'
   | 'table'
   | 'bed'
@@ -53,9 +62,12 @@ export interface MapNpc {
     | 'gym_kenny_eci'
     | 'shattered_scout'
     | 'gym_fidel'
+    | 'trainer_battle'
+    | 'legendary_rayquaza'
     | 'villager'
     | 'sign_map'
     | 'diary_save';
+  trainerId?: string;
   nameId: string;
   nameEn: string;
   dialogueId?: string[];
@@ -89,11 +101,14 @@ export const SOLID_TILES: Set<TileKind> = new Set([
   'tree',
   'wall',
   'sandstone',
+  'ice_wall',
+  'castle_wall',
   'cactus',
   'roof_red',
   'roof_blue',
   'roof_green',
   'roof_amber',
+  'roof_purple',
   'table',
   'bed',
   'pc_terminal',
@@ -586,11 +601,11 @@ export const MAPS: Record<string, GameMapData> = {
       'S': 'sign',
     },
     rows: [
-      'RRRRRRRRRRRRRRRRRRRRRR',
-      'Rsssc,,,,,,,,,,,,csssR',
-      'Rs,AAAA,,,,ss,,,BBBBsR',
-      'Rs,A##A,,,,ss,,,B##BsR',
-      'Rs,#D##,,,,ss,,,##D#sR',
+      'RRRRRRRRRR..RRRRRRRRRR',
+      'Rsssc,,,,,..,,,,,csssR',
+      'Rs,AAAA,,,..,,,,BBBBsR',
+      'Rs,A##A,,,..,,,,B##BsR',
+      'Rs,#D##,,,..,,,,##D#sR',
       'Rs,,..,,,,,..,,,,,..sR',
       'Rs,,................sR',
       'Rs,,s..c...S....K...sR',
@@ -604,6 +619,9 @@ export const MAPS: Record<string, GameMapData> = {
       'RRRRRRRRRR..RRRRRRRRRR',
     ],
     warps: [
+      // North exit to Solaris City (Gym 3 Electric)
+      { x: 10, y: 0, targetMapId: 'solaris_city', targetX: 9, targetY: 13, targetFacing: 'up' },
+      { x: 11, y: 0, targetMapId: 'solaris_city', targetX: 10, targetY: 13, targetFacing: 'up' },
       // South exit back to Everlight Plains
       { x: 10, y: 15, targetMapId: 'everlight_plains', targetX: 9, targetY: 1, targetFacing: 'down' },
       { x: 11, y: 15, targetMapId: 'everlight_plains', targetX: 10, targetY: 1, targetFacing: 'down' },
@@ -727,6 +745,7 @@ export const MAPS: Record<string, GameMapData> = {
       },
     ],
   },
+  ...LEAGUE_AND_GYM_MAPS,
 };
 
 export function getMap(mapId: string): GameMapData {

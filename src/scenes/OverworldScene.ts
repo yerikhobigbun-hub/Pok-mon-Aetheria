@@ -24,14 +24,21 @@ const TILE_COLORS: Record<TileKind, number> = {
   floor_lab: 0xd7e1ed,
   floor_gym: 0x62a95c,
   floor_sand: 0xdcb97b,
+  floor_ice: 0xcbe8f6,
+  floor_dark: 0x2e2545,
+  floor_marble: 0xdde3ee,
   sand: 0xe6c88a,
+  snow: 0xeaf4fc,
   sandstone: 0x9c6638,
+  ice_wall: 0x7db9de,
+  castle_wall: 0x475569,
   cactus: 0xe6c88a,
   door: 0xf59e0b,
   roof_red: 0xb84a39,
   roof_blue: 0x2563eb,
   roof_green: 0x15803d,
   roof_amber: 0xc26d27,
+  roof_purple: 0x6d28d9,
   carpet: 0x7c3aed,
   table: 0x94a3b8,
   bed: 0xe11d48,
@@ -78,6 +85,10 @@ export class OverworldScene extends Phaser.Scene {
     audioManager.playBgm(this.mapData.bgmTrackId);
     inputBridge.setTouchControlsVisible(true);
     overlayManager.setHudVisible(true, this.getLocalizedMapName());
+    overlayManager.setFastTravelHandler((mapId, x, y, lbl) => {
+      overlayManager.showToast(t('fastTravelArrivedToast', { dest: lbl }), 2000);
+      this.transitionToMap(mapId, x, y, 'down');
+    });
 
     this.renderTileMap();
     this.spawnNpcs();
@@ -149,6 +160,7 @@ export class OverworldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.unsubAction?.();
       this.unsubLang?.();
+      overlayManager.setFastTravelHandler(undefined);
       overlayManager.hideDialogue();
       this.vnStage?.destroy();
     });
@@ -204,9 +216,24 @@ export class OverworldScene extends Phaser.Scene {
         } else if (tile === 'path') {
           g.lineStyle(1, 0xc4ab76, 0.45);
           g.strokeRect(px + 1, py + 1, TILE_SIZE - 2, TILE_SIZE - 2);
-        } else if (tile === 'roof_red' || tile === 'roof_blue' || tile === 'roof_green' || tile === 'roof_amber') {
+        } else if (
+          tile === 'roof_red' ||
+          tile === 'roof_blue' ||
+          tile === 'roof_green' ||
+          tile === 'roof_amber' ||
+          tile === 'roof_purple'
+        ) {
           g.fillStyle(0x0f172a, 0.25);
           g.fillRect(px, py + TILE_SIZE - 6, TILE_SIZE, 6);
+        } else if (tile === 'ice_wall' || tile === 'castle_wall') {
+          g.fillStyle(tile === 'ice_wall' ? 0xbae6fd : 0x334155, 1);
+          g.fillRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+        } else if (tile === 'floor_ice' || tile === 'snow') {
+          g.fillStyle(0xffffff, 0.55);
+          if ((x + y) % 2 === 0) g.fillRect(px + 8, py + 10, 8, 3);
+        } else if (tile === 'floor_marble') {
+          g.lineStyle(1, 0xb6c2d6, 0.65);
+          g.strokeRect(px, py, TILE_SIZE, TILE_SIZE);
         } else if (tile === 'sand' || tile === 'floor_sand') {
           g.fillStyle(0xcfa664, 0.55);
           if ((x + y) % 2 === 0) g.fillRect(px + 8, py + 14, 12, 2);
@@ -283,9 +310,30 @@ export class OverworldScene extends Phaser.Scene {
       this.addMapSign(9.5, 0.5, '↑ DUNECREST CITY');
       this.addMapSign(9.5, 15.2, '↓ EVERLIGHT ROUTE 1');
     } else if (this.mapData.id === 'dunecrest_city') {
+      this.addMapSign(10.5, 0.5, '↑ SOLARIS CITY (GYM 3)');
       this.addMapSign(4.5, 2.2, 'DUNECREST GYM (GROUND)');
       this.addMapSign(16.5, 2.2, 'OASIS CENTER & MART');
       this.addMapSign(10.5, 15.2, '↓ EVERLIGHT PLAINS');
+    } else if (this.mapData.id === 'solaris_city') {
+      this.addMapSign(9.5, 0.5, '↑ CORALBAY CITY (GYM 4)');
+      this.addMapSign(3.5, 2.2, 'SOLARIS GYM (ELECTRIC)');
+    } else if (this.mapData.id === 'coralbay_city') {
+      this.addMapSign(9.5, 0.5, '↑ NOCTURNE CITY (GYM 5)');
+      this.addMapSign(3.5, 2.2, 'CORALBAY GYM (WATER)');
+    } else if (this.mapData.id === 'nocturne_city') {
+      this.addMapSign(9.5, 0.5, '↑ FROSTPEAK CITY (GYM 6)');
+      this.addMapSign(3.5, 2.2, 'NOCTURNE GYM (GHOST)');
+    } else if (this.mapData.id === 'frostpeak_city') {
+      this.addMapSign(9.5, 0.5, '↑ HANAMORI CITY (GYM 7)');
+      this.addMapSign(3.5, 2.2, 'FROSTPEAK GYM (ICE)');
+    } else if (this.mapData.id === 'hanamori_city') {
+      this.addMapSign(9.5, 0.5, '↑ KINGSGUARD CITY (GYM 8)');
+      this.addMapSign(3.5, 2.2, 'HANAMORI GYM (PSYCHIC)');
+    } else if (this.mapData.id === 'kingsguard_city') {
+      this.addMapSign(9.5, 0.5, '↑ AETHERIA POKÉMON LEAGUE');
+      this.addMapSign(3.5, 2.2, 'KINGSGUARD GYM (DRAGON)');
+    } else if (this.mapData.id === 'aetheria_league') {
+      this.addMapSign(9.5, 0.5, '↑ SKYBOUND PILLAR (RAYQUAZA)');
     }
   }
 
@@ -314,6 +362,28 @@ export class OverworldScene extends Phaser.Scene {
         npc.kind === 'pc_terminal'
       ) {
         this.npcEntities.push({ data: npc });
+        continue;
+      }
+
+      if (npc.kind === 'legendary_rayquaza' && this.textures.exists('pkmn_rayquaza_front')) {
+        const ray = this.add
+          .sprite(npc.x * TILE_SIZE + TILE_SIZE / 2, npc.y * TILE_SIZE + TILE_SIZE / 2 - 12, 'pkmn_rayquaza_front')
+          .setScale(1.1)
+          .setDepth(15);
+        this.tweens.add({ targets: ray, y: ray.y - 8, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+        const displayName = getLanguage() === 'en' ? npc.nameEn : npc.nameId;
+        const label = this.add
+          .text(ray.x, ray.y - 44, displayName, {
+            fontFamily: 'Segoe UI, sans-serif',
+            fontSize: '11px',
+            fontStyle: 'bold',
+            color: '#fef08a',
+            backgroundColor: 'rgba(15, 23, 42, 0.85)',
+            padding: { x: 5, y: 2 },
+          })
+          .setOrigin(0.5)
+          .setDepth(22);
+        this.npcEntities.push({ data: npc, sprite: ray, label });
         continue;
       }
 
@@ -621,6 +691,28 @@ export class OverworldScene extends Phaser.Scene {
 
     if (npc.kind === 'gym_fidel') {
       await this.runTrainerEncounter('dunecrest_gym_fidel', 'fidel');
+      return;
+    }
+
+    if (npc.kind === 'trainer_battle' && npc.trainerId) {
+      await this.runTrainerEncounter(npc.trainerId, npc.characterId);
+      return;
+    }
+
+    if (npc.kind === 'legendary_rayquaza') {
+      if (st.party.length === 0) {
+        await this.say(null, t('needStarterWarning'));
+        overlayManager.hideDialogue();
+        this.isCutsceneActive = false;
+        return;
+      }
+      audioManager.playBgm('fan_vs_legendary');
+      await this.say('Rayquaza', t('rayquazaEncounterMsg'));
+      overlayManager.hideDialogue();
+      this.isCutsceneActive = false;
+      st.storyFlags.rayquazaEncountered = true;
+      const rayquaza = createPokemonInstance('rayquaza', 70);
+      this.launchBattle({ isWild: true, wildPokemon: rayquaza });
       return;
     }
 

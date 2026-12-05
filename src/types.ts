@@ -204,6 +204,18 @@ export interface StoryFlags {
   verdantGymDefeated: boolean;
   shatteredPlainsDone?: boolean;
   dunecrestGymDefeated?: boolean;
+  solarisGymDefeated?: boolean;
+  coralbayGymDefeated?: boolean;
+  nocturneGymDefeated?: boolean;
+  frostpeakGymDefeated?: boolean;
+  hanamoriGymDefeated?: boolean;
+  kingsguardGymDefeated?: boolean;
+  e4PieterDefeated?: boolean;
+  e4RicoDefeated?: boolean;
+  e4YerikhoDefeated?: boolean;
+  e4EstherDefeated?: boolean;
+  championDefeated?: boolean;
+  rayquazaEncountered?: boolean;
   knowsPokemon?: boolean;
 }
 

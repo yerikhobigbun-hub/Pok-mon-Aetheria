@@ -3,7 +3,7 @@ import type { TranslationKey } from './id';
 export const EN_STRINGS: Record<TranslationKey, string> = {
   // Title & Menus
   gameTitle: 'POKÉMON AETHERIA',
-  gameSubtitle: 'A Legend Above the Clouds • v0.5.0',
+  gameSubtitle: 'A Legend Above the Clouds • v0.6.0 (All 8 Gyms & League)',
   newGame: 'New Game',
   continueGame: 'Continue',
   settings: 'Settings',
@@ -48,7 +48,9 @@ export const EN_STRINGS: Record<TranslationKey, string> = {
   questChallengeGym: 'Challenge Kenny & Eci at Verdant Gym (Double Battle)',
   questExploreDunecrest: 'Head north through Everlight Plains to Dunecrest City (2nd Gym)',
   questChallengeDunecrestGym: 'Challenge Gym Leader Fidel at Dunecrest Gym (Ground)',
-  questDemoComplete: 'Verdant & Dune Badges earned! Train your team, manage PC Box, or rematch trainers.',
+  questAllGymsProgress: 'Collect all 8 Aetheria Gym Badges ({count}/8), then challenge the Pokémon League!',
+  questChallengeLeague: 'All 8 Badges earned! Challenge the Elite Four (Pieter, Rico, Yerikho, Esther) & Champion!',
+  questDemoComplete: 'Aetheria Champion! Ascend Skybound Pillar to encounter Rayquaza or rematch any Gym.',
   needStarterWarning: "Professor Dito is waiting at his Lab! Pick your first Pokémon before heading out.",
   healerRestored: 'Healer: Your Pokémon have been fully restored! Safe travels across Aetheria.',
   starterTableTitle: 'Choose Your First Pokémon',
@@ -143,6 +145,12 @@ export const EN_STRINGS: Record<TranslationKey, string> = {
   evolvedMsg: 'Congratulations! {from} evolved into {to}!',
   badgeEarnedMsg: 'You received the Verdant Badge from Kenny & Eci!',
   duneBadgeEarnedMsg: 'You received the Dune Badge from Gym Leader Fidel!',
+  genericBadgeEarnedMsg: 'Congratulations! You received the {badge}!',
+  championVictoryMsg: 'Congratulations! You are the new Aetheria Pokémon League Champion! Skybound Pillar awaits!',
+  rayquazaEncounterMsg: 'The skies part wide! Rayquaza, guardian of Aetheria’s heavens, descends from the clouds!',
+  fastTravelHeading: 'Fast Travel (Fly to Any of the 8 Gyms & League)',
+  fastTravelNeedStarter: "Choose your starter Pokémon at Professor Dito's Lab before using Fast Travel!",
+  fastTravelArrivedToast: 'Flew to {dest}!',
   continuePrompt: 'Press Enter / A to continue',
 
   // Shop, PC Box & Rematch (v0.5.0)

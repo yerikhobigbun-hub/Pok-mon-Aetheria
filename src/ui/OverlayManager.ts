@@ -1,3 +1,4 @@
+import { FAST_TRAVEL_DESTINATIONS } from '../data/leagueMaps';
 import { getSpecies } from '../data/pokemon';
 import { getLanguage, onLanguageChange, t } from '../i18n/i18n';
 import { audioManager } from '../systems/audioManager';
@@ -31,6 +32,7 @@ class OverlayManager {
 
   private activeModal: 'none' | 'settings' | 'party' | 'map' | 'starter' | 'name_input' | 'shop' | 'pc_box' = 'none';
   private onReturnToTitleCb?: () => void;
+  private onFastTravelCb?: (mapId: string, x: number, y: number, label: string) => void;
   private hudVisible = false;
   private toastTimer?: number;
   private currentMapName = '';
@@ -105,14 +107,20 @@ class OverlayManager {
     if (visible) this.renderHud();
   }
 
+  public setFastTravelHandler(cb?: (mapId: string, x: number, y: number, label: string) => void): void {
+    this.onFastTravelCb = cb;
+  }
+
   public getCurrentQuestText(): string {
-    const flags = gameState.getState().storyFlags;
+    const st = gameState.getState();
+    const flags = st.storyFlags;
     if (!flags.starterChosen) return t('questChooseStarter');
     if (!flags.ditoOpeningBattleDone) return t('questDefendLab');
     if (!flags.alvaroRoute1EncounterDone) return t('questExploreRoute1');
     if (!flags.verdantGymDefeated) return t('questChallengeGym');
-    if (!flags.shatteredPlainsDone) return t('questExploreDunecrest');
     if (!flags.dunecrestGymDefeated) return t('questChallengeDunecrestGym');
+    if (st.badges.length < 8) return t('questAllGymsProgress', { count: st.badges.length });
+    if (!flags.championDefeated) return t('questChallengeLeague');
     return t('questDemoComplete');
   }
 
@@ -484,16 +492,29 @@ class OverlayManager {
 
   private renderMapModal(): void {
     if (!this.modalEl) return;
+    const isEn = getLanguage() === 'en';
+    const st = gameState.getState();
     this.modalEl.classList.remove('hidden');
+
+    const flyBtns = FAST_TRAVEL_DESTINATIONS.map((d) => {
+      const lbl = isEn ? d.labelEn : d.labelId;
+      const isHere = st.currentMapId === d.mapId;
+      return `<button class="action-btn ${isHere ? 'primary' : 'secondary'}" style="font-size:12px;padding:7px 10px;text-align:left;" data-fly="${d.mapId}" data-x="${d.x}" data-y="${d.y}" data-lbl="${lbl}">${lbl}</button>`;
+    }).join('');
+
     this.modalEl.innerHTML = `
       <div class="modal-card wide">
         <div class="modal-header">
-          <h2>${t('regionMapTitle')}</h2>
+          <h2>${t('regionMapTitle')} (${st.badges.length}/8 ${t('badgesLabel')})</h2>
           <button class="icon-close" id="btn-close-modal">✕</button>
         </div>
         <div class="region-map-wrap">
-          <img class="region-map-img" src="/assets/maps/map_aetheria.png" alt="Map Aetheria" />
+          <img class="region-map-img" style="max-height:36vh;" src="/assets/maps/map_aetheria.png" alt="Map Aetheria" />
           <p class="region-map-desc">${t('regionMapDesc')}</p>
+        </div>
+        <div style="margin-top:12px;">
+          <h3 style="margin:0 0 8px;font-size:13px;color:#93c5fd;">${t('fastTravelHeading')}</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;">${flyBtns}</div>
         </div>
         <div class="modal-footer">
           <button class="action-btn primary" id="btn-close-bottom">${t('close')}</button>
@@ -502,6 +523,20 @@ class OverlayManager {
     `;
     this.modalEl.querySelector('#btn-close-modal')?.addEventListener('click', () => this.closeModal());
     this.modalEl.querySelector('#btn-close-bottom')?.addEventListener('click', () => this.closeModal());
+    this.modalEl.querySelectorAll<HTMLButtonElement>('[data-fly]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (st.party.length === 0) {
+          this.showToast(t('fastTravelNeedStarter'), 2400);
+          return;
+        }
+        const mapId = btn.dataset.fly!;
+        const x = Number(btn.dataset.x);
+        const y = Number(btn.dataset.y);
+        const lbl = btn.dataset.lbl ?? mapId;
+        this.closeModal();
+        this.onFastTravelCb?.(mapId, x, y, lbl);
+      });
+    });
   }
 
   public openStarterPicker(onPick: (speciesId: 'charmander' | 'bulbasaur' | 'squirtle') => void): void {
