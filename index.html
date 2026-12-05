@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>POKÉMON AETHERIA</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <div id="game-container" aria-label="Pokémon Aetheria Game Canvas"></div>
+      <div id="ui-overlay" aria-live="polite"></div>
+      <div id="mobile-controls" aria-label="Touch Controls">
+        <div class="dpad" role="group" aria-label="Directional Pad">
+          <button class="ctrl-btn dpad-up" data-key="ArrowUp" aria-label="Up">▲</button>
+          <button class="ctrl-btn dpad-left" data-key="ArrowLeft" aria-label="Left">◀</button>
+          <div class="dpad-center"></div>
+          <button class="ctrl-btn dpad-right" data-key="ArrowRight" aria-label="Right">▶</button>
+          <button class="ctrl-btn dpad-down" data-key="ArrowDown" aria-label="Down">▼</button>
+        </div>
+        <div class="action-cluster" role="group" aria-label="Action Buttons">
+          <button class="ctrl-btn btn-small" id="btn-map" data-action="map" aria-label="Map">MAP</button>
+          <button class="ctrl-btn btn-small" id="btn-party" data-action="party" aria-label="Party">TEAM</button>
+          <button class="ctrl-btn btn-small" id="btn-save" data-action="save" aria-label="Save">SAVE</button>
+          <button class="ctrl-btn btn-small" id="btn-settings" data-action="settings" aria-label="Settings">⚙</button>
+          <div class="ab-row">
+            <button class="ctrl-btn btn-b" data-key="KeyB" aria-label="Back / Cancel">B</button>
+            <button class="ctrl-btn btn-a" data-key="Enter" aria-label="Confirm / Interact">A</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
