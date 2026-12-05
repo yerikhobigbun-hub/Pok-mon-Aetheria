@@ -1,4 +1,4 @@
-name: Import Release Archive
+name: Import Curated Audio Assets
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  import:
+  import-audio:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout working branch
@@ -25,104 +25,100 @@ jobs:
         run: |
           mkdir -p /tmp/rel
           gh release download Pokemon -D /tmp/rel --clobber
-          ls -lh /tmp/rel
 
-      - name: Inspect and extract project files
+      - name: Extract curated audio & clean raw move dump
         run: |
           python3 - << 'PYEOF'
-          import os, zipfile, collections, shutil
+          import os, zipfile, shutil, subprocess
 
           zip_path = '/tmp/rel/Pokemon.Aetheria22.zip'
-          out_root = '_imported_archive'
-          if os.path.exists(out_root):
-              shutil.rmtree(out_root)
-          os.makedirs(out_root, exist_ok=True)
 
-          AUDIO_EXTS = {'.mp3', '.wav', '.ogg', '.flac', '.m4a', '.aac'}
-          SKIP_DIRS = {'node_modules', '.git', '__pycache__', '.gradle', 'build'}
-          MAX_SINGLE_FILE = 45 * 1024 * 1024
-          MAX_TOTAL_BYTES = 85 * 1024 * 1024
+          # Remove the 400+ raw move SFX bloat from _imported_archive/Pokemon Aetheria22/Moves
+          raw_moves = '_imported_archive/Pokemon Aetheria22/Moves'
+          if os.path.exists(raw_moves):
+              shutil.rmtree(raw_moves)
 
-          folder_sizes = collections.defaultdict(int)
-          ext_sizes = collections.defaultdict(int)
-          manifest = []
-          skipped = []
-          extracted_count = 0
-          extracted_bytes = 0
+          # Destination folders
+          fan_dir = 'public/assets/audio/bgm/fanmade'
+          bw_dir = 'public/assets/audio/bgm/bw'
+          sfx_dir = 'public/assets/audio/sfx'
+          move_dir = 'public/assets/audio/sfx/moves'
+          for d in (fan_dir, bw_dir, sfx_dir, move_dir):
+              os.makedirs(d, exist_ok=True)
 
+          # Exact B&W tracks to include (slug -> substring match)
+          bw_picks = {
+              'bw-title-screen.mp3': 'Title Screen - Pokémon Black and White (Restored) [sT5ZBEr_-kw].mp3',
+              'bw-nuvema-town-placeholder.mp3': 'Nuvema Town - Pokémon Black and White (Restored) [3CsnRs-kph0].mp3',
+              'bw-juniper-lab.mp3': 'Juniper Pokémon Lab - Pokémon Black and White (Restored) [809xk92MIec].mp3',
+              'bw-route-1.mp3': 'Route 1 [Alt.] - Pokémon Black and White (Restored) [meFX21VQThM].mp3',
+              'bw-wild-battle.mp3': 'Battle! (Wild Pokémon) - Pokémon Black and White (Restored) [G6uPZvwUeF4].mp3',
+              'bw-trainer-battle.mp3': 'Battle! (Trainer) - Pokémon Black and White (Restored) [ZaoaL6HKdp8].mp3',
+              'bw-pokemon-center.mp3': 'Pokémon Center - Pokémon Black and White (Restored) [kv28inHL9Oo].mp3',
+              'bw-victory-trainer.mp3': 'Victory! (Trainer) - Pokémon Black and White (Restored) [7Qm1GeQbRyo].mp3',
+              'bw-victory-wild.mp3': 'Victory! (Wild Pokémon) - Pokémon Black and White (Restored) [NRzBc7HBIA0].mp3',
+              'bw-victory-gym.mp3': 'Victory! (Gym Leader) - Pokémon Black and White (Restored) [J933ej1msLc].mp3',
+              'bw-level-up.mp3': 'Level Up! - Pokémon Black and White (Restored) [p97CMdPo9m0].mp3',
+              'bw-evolution.mp3': 'Evolution  - Pokémon Black and White (Restored) [HkDS1FeDfdI].mp3',
+              'bw-unwavering-heart.mp3': 'An Unwavering Heart - Pokémon Black and White (Restored) [fBt9maz_s0g].mp3',
+          }
+
+          move_picks = {
+              'Tackle.mp3', 'Scratch.mp3', 'Quick Attack.mp3', 'Growl.mp3', 'Bite.mp3',
+              'Ember.mp3', 'Vine Whip.mp3', 'Water Gun.mp3', 'Thunderbolt.mp3', 'Ice Beam.mp3',
+              'Earthquake.mp3', 'Psychic.mp3', 'Shadow Ball.mp3', 'Dragon Breath.mp3', 'Air Slash.mp3',
+              'Flamethrower.mp3', 'Surf.mp3', 'Solar Beam.mp3', 'Razor Leaf.mp3', 'Leaf Blade.mp3'
+          }
+
+          has_ffmpeg = shutil.which('ffmpeg') is not None
+          print("has_ffmpeg:", has_ffmpeg)
+
+          def extract_and_optimize(z, info, dest_path, bitrate='96k'):
+              tmp = '/tmp/audio_tmp.mp3'
+              with z.open(info) as src, open(tmp, 'wb') as dst:
+                  shutil.copyfileobj(src, dst)
+              if has_ffmpeg and os.path.getsize(tmp) > 400_000:
+                  res = subprocess.run(
+                      ['ffmpeg', '-y', '-i', tmp, '-b:a', bitrate, '-ar', '44100', dest_path],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                  )
+                  if res.returncode == 0 and os.path.exists(dest_path) and os.path.getsize(dest_path) > 0:
+                      return
+              shutil.copy2(tmp, dest_path)
+
+          counts = {'fan': 0, 'bw': 0, 'sfx': 0, 'move': 0}
           with zipfile.ZipFile(zip_path, 'r') as z:
-              infos = [i for i in z.infolist() if not i.is_dir()]
-              print(f"Total entries in zip: {len(infos)}")
-              for info in infos:
-                  parts = info.filename.split('/')
-                  top = '/'.join(parts[:3])
-                  folder_sizes[top] += info.file_size
-                  ext = os.path.splitext(info.filename)[1].lower()
-                  ext_sizes[ext or '(no-ext)'] += info.file_size
-                  manifest.append(f"{info.file_size}\t{info.filename}")
-
-              print("\n=== Top-level folder breakdown (MB) ===")
-              for k, v in sorted(folder_sizes.items(), key=lambda x: -x[1])[:40]:
-                  print(f"  {v / (1024*1024):8.2f} MB  {k}")
-
-              print("\n=== Extension breakdown (MB) ===")
-              for k, v in sorted(ext_sizes.items(), key=lambda x: -x[1])[:25]:
-                  print(f"  {v / (1024*1024):8.2f} MB  {k}")
-
-              # Prioritize non-audio, non-nested-archive files first
-              def priority(info):
-                  ext = os.path.splitext(info.filename)[1].lower()
-                  low = info.filename.lower()
-                  if ext in {'.md', '.txt', '.json', '.ts', '.tsx', '.js', '.jsx', '.html', '.css', '.py', '.yml', '.yaml', '.toml', '.xml', '.gradle', '.java', '.kt'}:
-                      return 0
-                  if ext in {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.tmx', '.tsx', '.tmj'}:
-                      return 1
-                  if ext in {'.zip', '.rar', '.7z'}:
-                      return 3
-                  if ext in AUDIO_EXTS:
-                      if 'akan dimasukan' in low or 'fan' in low or 'sfx' in low:
-                          return 2
-                      return 5
-                  return 2
-
-              for info in sorted(infos, key=lambda i: (priority(i), i.file_size)):
-                  parts = [p for p in info.filename.split('/') if p and p != '..']
-                  if any(p in SKIP_DIRS for p in parts):
-                      skipped.append(f"SKIP_DIR\t{info.file_size}\t{info.filename}")
+              for info in z.infolist():
+                  if info.is_dir():
                       continue
-                  ext = os.path.splitext(info.filename)[1].lower()
-                  low = info.filename.lower()
-                  # Skip huge raw OST dumps (Sword & Shield / B&W full OST dumps) for now
-                  if ext in AUDIO_EXTS and not ('akan dimasukan' in low or 'sfx' in low or 'fan' in low):
-                      skipped.append(f"SKIP_RAW_AUDIO\t{info.file_size}\t{info.filename}")
-                      continue
-                  if info.file_size > MAX_SINGLE_FILE:
-                      skipped.append(f"SKIP_TOO_BIG\t{info.file_size}\t{info.filename}")
-                      continue
-                  if extracted_bytes + info.file_size > MAX_TOTAL_BYTES:
-                      skipped.append(f"SKIP_BUDGET\t{info.file_size}\t{info.filename}")
-                      continue
+                  fn = os.path.basename(info.filename)
+                  if 'Background music yang akan dimasukan/' in info.filename and fn.endswith('.mp3'):
+                      extract_and_optimize(z, info, os.path.join(fan_dir, fn), bitrate='112k')
+                      counts['fan'] += 1
+                  elif fn in bw_picks.values():
+                      for slug, match in bw_picks.items():
+                          if fn == match:
+                              extract_and_optimize(z, info, os.path.join(bw_dir, slug), bitrate='96k')
+                              counts['bw'] += 1
+                  elif 'Pokemon Aetheria _4/' in info.filename and fn.endswith('.mp3'):
+                      slug = fn.lower().replace(' ', '-').replace('---', '-')
+                      with z.open(info) as src, open(os.path.join(sfx_dir, slug), 'wb') as dst:
+                          shutil.copyfileobj(src, dst)
+                      counts['sfx'] += 1
+                  elif 'GEN 5 SFX - Attack Moves' in info.filename and fn in move_picks:
+                      slug = fn.lower().replace(' ', '-')
+                      with z.open(info) as src, open(os.path.join(move_dir, slug), 'wb') as dst:
+                          shutil.copyfileobj(src, dst)
+                      counts['move'] += 1
 
-                  dest = os.path.join(out_root, *parts)
-                  os.makedirs(os.path.dirname(dest), exist_ok=True)
-                  with z.open(info) as src, open(dest, 'wb') as dst:
-                      shutil.copyfileobj(src, dst)
-                  extracted_count += 1
-                  extracted_bytes += info.file_size
-
-          with open('_archive_manifest.txt', 'w', encoding='utf-8') as f:
-              f.write('\n'.join(manifest) + '\n')
-          with open('_archive_skipped.txt', 'w', encoding='utf-8') as f:
-              f.write('\n'.join(skipped) + '\n')
-
-          print(f"\nExtracted {extracted_count} files ({extracted_bytes / (1024*1024):.2f} MB), skipped {len(skipped)} files.")
+          print("Extracted audio counts:", counts)
           PYEOF
+          du -sh public/assets/audio public/assets/audio/bgm/* public/assets/audio/sfx
 
-      - name: Commit and push extracted files
+      - name: Commit and push curated audio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _archive_manifest.txt _archive_skipped.txt _imported_archive
-          git status --short | head -n 50
-          git commit -m "Import project files and manifest from release Pokemon.Aetheria22.zip"
+          git add -A
+          git commit -m "Import curated fan-made BGM, core B&W BGM, and battle SFX"
           git push origin arena/6208c729-pok-mon-aetheria
