@@ -1,0 +1,128 @@
+name: Import Release Archive
+
+on:
+  push:
+    branches:
+      - "arena/6208c729-pok-mon-aetheria"
+    paths:
+      - ".github/workflows/import-release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/6208c729-pok-mon-aetheria
+
+      - name: Download release zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/rel
+          gh release download Pokemon -D /tmp/rel --clobber
+          ls -lh /tmp/rel
+
+      - name: Inspect and extract project files
+        run: |
+          python3 - << 'PYEOF'
+          import os, zipfile, collections, shutil
+
+          zip_path = '/tmp/rel/Pokemon.Aetheria22.zip'
+          out_root = '_imported_archive'
+          if os.path.exists(out_root):
+              shutil.rmtree(out_root)
+          os.makedirs(out_root, exist_ok=True)
+
+          AUDIO_EXTS = {'.mp3', '.wav', '.ogg', '.flac', '.m4a', '.aac'}
+          SKIP_DIRS = {'node_modules', '.git', '__pycache__', '.gradle', 'build'}
+          MAX_SINGLE_FILE = 45 * 1024 * 1024
+          MAX_TOTAL_BYTES = 85 * 1024 * 1024
+
+          folder_sizes = collections.defaultdict(int)
+          ext_sizes = collections.defaultdict(int)
+          manifest = []
+          skipped = []
+          extracted_count = 0
+          extracted_bytes = 0
+
+          with zipfile.ZipFile(zip_path, 'r') as z:
+              infos = [i for i in z.infolist() if not i.is_dir()]
+              print(f"Total entries in zip: {len(infos)}")
+              for info in infos:
+                  parts = info.filename.split('/')
+                  top = '/'.join(parts[:3])
+                  folder_sizes[top] += info.file_size
+                  ext = os.path.splitext(info.filename)[1].lower()
+                  ext_sizes[ext or '(no-ext)'] += info.file_size
+                  manifest.append(f"{info.file_size}\t{info.filename}")
+
+              print("\n=== Top-level folder breakdown (MB) ===")
+              for k, v in sorted(folder_sizes.items(), key=lambda x: -x[1])[:40]:
+                  print(f"  {v / (1024*1024):8.2f} MB  {k}")
+
+              print("\n=== Extension breakdown (MB) ===")
+              for k, v in sorted(ext_sizes.items(), key=lambda x: -x[1])[:25]:
+                  print(f"  {v / (1024*1024):8.2f} MB  {k}")
+
+              # Prioritize non-audio, non-nested-archive files first
+              def priority(info):
+                  ext = os.path.splitext(info.filename)[1].lower()
+                  low = info.filename.lower()
+                  if ext in {'.md', '.txt', '.json', '.ts', '.tsx', '.js', '.jsx', '.html', '.css', '.py', '.yml', '.yaml', '.toml', '.xml', '.gradle', '.java', '.kt'}:
+                      return 0
+                  if ext in {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.tmx', '.tsx', '.tmj'}:
+                      return 1
+                  if ext in {'.zip', '.rar', '.7z'}:
+                      return 3
+                  if ext in AUDIO_EXTS:
+                      if 'akan dimasukan' in low or 'fan' in low or 'sfx' in low:
+                          return 2
+                      return 5
+                  return 2
+
+              for info in sorted(infos, key=lambda i: (priority(i), i.file_size)):
+                  parts = [p for p in info.filename.split('/') if p and p != '..']
+                  if any(p in SKIP_DIRS for p in parts):
+                      skipped.append(f"SKIP_DIR\t{info.file_size}\t{info.filename}")
+                      continue
+                  ext = os.path.splitext(info.filename)[1].lower()
+                  low = info.filename.lower()
+                  # Skip huge raw OST dumps (Sword & Shield / B&W full OST dumps) for now
+                  if ext in AUDIO_EXTS and not ('akan dimasukan' in low or 'sfx' in low or 'fan' in low):
+                      skipped.append(f"SKIP_RAW_AUDIO\t{info.file_size}\t{info.filename}")
+                      continue
+                  if info.file_size > MAX_SINGLE_FILE:
+                      skipped.append(f"SKIP_TOO_BIG\t{info.file_size}\t{info.filename}")
+                      continue
+                  if extracted_bytes + info.file_size > MAX_TOTAL_BYTES:
+                      skipped.append(f"SKIP_BUDGET\t{info.file_size}\t{info.filename}")
+                      continue
+
+                  dest = os.path.join(out_root, *parts)
+                  os.makedirs(os.path.dirname(dest), exist_ok=True)
+                  with z.open(info) as src, open(dest, 'wb') as dst:
+                      shutil.copyfileobj(src, dst)
+                  extracted_count += 1
+                  extracted_bytes += info.file_size
+
+          with open('_archive_manifest.txt', 'w', encoding='utf-8') as f:
+              f.write('\n'.join(manifest) + '\n')
+          with open('_archive_skipped.txt', 'w', encoding='utf-8') as f:
+              f.write('\n'.join(skipped) + '\n')
+
+          print(f"\nExtracted {extracted_count} files ({extracted_bytes / (1024*1024):.2f} MB), skipped {len(skipped)} files.")
+          PYEOF
+
+      - name: Commit and push extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add _archive_manifest.txt _archive_skipped.txt _imported_archive
+          git status --short | head -n 50
+          git commit -m "Import project files and manifest from release Pokemon.Aetheria22.zip"
+          git push origin arena/6208c729-pok-mon-aetheria
