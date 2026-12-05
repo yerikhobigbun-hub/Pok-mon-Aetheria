@@ -183,6 +183,42 @@ export const CHARACTERS: Record<string, CharacterPresentationConfig> = {
     supportedVariants: ['chibi'],
     hasApprovedOriginalArt: false,
   },
+  fidel: {
+    id: 'fidel',
+    displayName: 'Fidel',
+    roleId: 'Pemimpin Dunecrest Gym (Ground)',
+    roleEn: 'Dunecrest Gym Leader (Ground)',
+    chibiSprite: 'assets/sprites/characters/fidel_battle.png',
+    chibiSheet: {
+      path: 'assets/sprites/characters/fidel_sheet.png',
+      frameWidth: 32,
+      frameHeight: 40,
+      cols: 3,
+      rows: 4,
+    },
+    battleSprite: 'assets/sprites/characters/fidel_battle.png',
+    defaultOrientation: 'left',
+    supportedVariants: ['chibi'],
+    hasApprovedOriginalArt: false,
+  },
+  mart_clerk: {
+    id: 'mart_clerk',
+    displayName: 'Petugas Poké Mart',
+    roleId: 'Toko Perlengkapan Trainer',
+    roleEn: 'Trainer Supply Clerk',
+    chibiSprite: 'assets/sprites/characters/mart_clerk_battle.png',
+    chibiSheet: {
+      path: 'assets/sprites/characters/mart_clerk_sheet.png',
+      frameWidth: 32,
+      frameHeight: 40,
+      cols: 3,
+      rows: 4,
+    },
+    battleSprite: 'assets/sprites/characters/mart_clerk_battle.png',
+    defaultOrientation: 'left',
+    supportedVariants: ['chibi'],
+    hasApprovedOriginalArt: false,
+  },
 };
 
 export function getCharacterConfig(id: string): CharacterPresentationConfig {

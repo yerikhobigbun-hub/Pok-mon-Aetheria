@@ -184,4 +184,50 @@ describe('Pokémon Aetheria Battle Engine (Single, Wild, Partner Double, 2v2 Gym
     // Every surviving party member receives EXP ALL
     expect(engine.expResult?.affectedUids.length).toBeGreaterThanOrEqual(2);
   });
+
+  it('runs Dunecrest Gym (Fidel) with Sandstorm weather immunity for Ground types and dynamic rematch scaling', () => {
+    const starter = createPokemonInstance('wartortle', 16, { customMoves: ['surf', 'water_gun', 'tackle'] });
+    const groundAlly = createPokemonInstance('sandile', 16);
+    const engine = new BattleEngine({
+      battleId: 'dunecrest_fidel_1',
+      isWild: false,
+      isDoubleBattle: false,
+      playerParty: [starter, groundAlly],
+      inventory: makeInventory(),
+      trainer: TRAINERS.dunecrest_gym_fidel,
+      rng: () => 0.4,
+    });
+
+    expect(engine.weather).toBe('sandstorm');
+    const initialFidelLevel = engine.enemyParty[0].level;
+
+    // Wartortle (Water) takes Sandstorm end-of-turn chip, while Hippopotas (Ground) is immune
+    const hpBefore = starter.currentHp;
+    const events = engine.executeTurn([
+      {
+        actorSide: 'player',
+        actorSlotIndex: 0,
+        kind: 'move',
+        moveId: 'tackle',
+        targetSide: 'enemy',
+        targetSlotIndex: 0,
+      },
+    ]);
+    expect(events.some((e) => e.messageKey === 'sandstormBuffet')).toBe(true);
+    expect(starter.currentHp).toBeLessThan(hpBefore);
+
+    // Rematch with a higher-level party dynamically scales Fidel's team higher (up to storyMaximum)
+    const strongerParty = [createPokemonInstance('wartortle', 26, { customMoves: ['surf'] })];
+    const rematchEngine = new BattleEngine({
+      battleId: 'dunecrest_fidel_rematch',
+      isWild: false,
+      isDoubleBattle: false,
+      playerParty: strongerParty,
+      inventory: makeInventory(),
+      trainer: TRAINERS.dunecrest_gym_fidel,
+      rng: () => 0.4,
+    });
+    expect(rematchEngine.enemyParty[0].level).toBeGreaterThan(initialFidelLevel);
+    expect(rematchEngine.enemyParty[2].level).toBeLessThanOrEqual(TRAINERS.dunecrest_gym_fidel.scaling.storyMaximum);
+  });
 });

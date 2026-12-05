@@ -646,7 +646,45 @@ def build_pokemon_sprite(species_id: str, primary, secondary, accent, shape: str
         if not is_back:
             d.rectangle([9, 7, 11, 8], fill=accent)
             d.line([(6, 10), (12, 10)], fill=secondary, width=2)
-    else:  # Canine/Fighter (Riolu / Sandile)
+    elif shape == 'chomp':  # Trapinch
+        d.ellipse([5, 7, 24, 23], fill=primary, outline=O)
+        d.ellipse([13, 15, 27, 25], fill=primary, outline=O)
+        d.rectangle([9, 23, 13, 28], fill=secondary, outline=O)
+        d.rectangle([20, 23, 24, 28], fill=secondary, outline=O)
+        if not is_back:
+            d.line([(6, 15), (17, 15)], fill=O, width=2)
+            d.rectangle([8, 14, 10, 16], fill=W)
+            d.rectangle([13, 14, 15, 16], fill=W)
+            d.ellipse([11, 10, 15, 13], fill=accent, outline=O)
+    elif shape == 'hippo':  # Hippopotas
+        d.ellipse([5, 11, 27, 25], fill=primary, outline=O)
+        d.ellipse([6, 8, 18, 19], fill=secondary, outline=O)
+        d.rectangle([8, 23, 13, 28], fill=secondary, outline=O)
+        d.rectangle([20, 23, 25, 28], fill=secondary, outline=O)
+        d.ellipse([16, 13, 23, 18], fill=secondary)
+        if not is_back:
+            d.rectangle([9, 10, 12, 12], fill=W)
+            d.rectangle([10, 10, 11, 12], fill=O)
+            d.rectangle([6, 14, 9, 16], fill=accent)
+    elif shape == 'camel':  # Numel
+        d.ellipse([7, 13, 26, 25], fill=primary, outline=O)
+        d.ellipse([13, 8, 22, 16], fill=secondary, outline=O)
+        d.ellipse([15, 9, 20, 12], fill=accent)
+        d.ellipse([4, 11, 13, 19], fill=primary, outline=O)
+        d.rectangle([9, 23, 13, 28], fill=primary, outline=O)
+        d.rectangle([20, 23, 24, 28], fill=primary, outline=O)
+        if not is_back:
+            d.rectangle([6, 13, 8, 15], fill=O)
+    elif shape == 'doll':  # Baltoy
+        d.polygon([(16, 28), (11, 16), (21, 16)], fill=primary, outline=O)
+        d.ellipse([10, 7, 22, 18], fill=primary, outline=O)
+        d.rectangle([4, 14, 28, 18], fill=primary, outline=O)
+        d.rectangle([14, 4, 18, 8], fill=accent, outline=O)
+        if not is_back:
+            d.rectangle([12, 11, 15, 13], fill=secondary)
+            d.rectangle([17, 11, 20, 13], fill=secondary)
+            d.rectangle([14, 19, 18, 21], fill=secondary)
+    else:  # Canine/Fighter (Riolu / Sandile / Krokorok)
         d.ellipse([10, 12, 22, 25], fill=primary, outline=O)
         d.ellipse([11, 5, 21, 14], fill=primary, outline=O)
         d.polygon([(10, 7), (7, 3), (13, 6)], fill=secondary, outline=O)
@@ -697,6 +735,8 @@ def main():
         'eci': {'style': 'long', 'pal': {'hair': (122, 86, 56, 255), 'top': (88, 178, 92, 255), 'accent': (248, 246, 226, 255), 'pants': (64, 106, 62, 255)}},
         'shattered_grunt': {'style': 'hood', 'pal': {'hat': (54, 48, 64, 255), 'top': (66, 58, 78, 255), 'accent': (168, 46, 74, 255), 'pants': (38, 36, 46, 255)}},
         'healer': {'style': 'long', 'pal': {'hair': (232, 146, 168, 255), 'top': (244, 246, 252, 255), 'accent': (224, 72, 98, 255), 'pants': (236, 162, 182, 255)}},
+        'fidel': {'style': 'spiky', 'pal': {'hair': (86, 56, 38, 255), 'top': (194, 136, 68, 255), 'accent': (168, 66, 42, 255), 'pants': (94, 72, 54, 255)}},
+        'mart_clerk': {'style': 'cap', 'pal': {'hat': (36, 108, 206, 255), 'hair': (48, 44, 56, 255), 'top': (46, 128, 224, 255), 'accent': (244, 246, 252, 255), 'pants': (44, 58, 86, 255)}},
     }
     for cname, cfg in chars.items():
         build_trainer_battle_portrait(cname, cfg)
@@ -721,6 +761,11 @@ def main():
         'magnemite': ((176, 186, 198, 255), (126, 136, 152, 255), (226, 68, 68, 255), 'magnet'),
         'swablu': ((124, 192, 242, 255), (246, 248, 255, 255), (236, 204, 114, 255), 'bird'),
         'rayquaza': ((58, 162, 92, 255), (196, 54, 72, 255), (244, 212, 78, 255), 'dragon'),
+        'trapinch': ((232, 132, 58, 255), (214, 186, 136, 255), (244, 212, 78, 255), 'chomp'),
+        'hippopotas': ((216, 188, 122, 255), (156, 114, 72, 255), (124, 86, 54, 255), 'hippo'),
+        'numel': ((240, 206, 86, 255), (96, 174, 82, 255), (218, 92, 54, 255), 'camel'),
+        'baltoy': ((214, 182, 128, 255), (194, 74, 68, 255), (236, 166, 78, 255), 'doll'),
+        'krokorok': ((198, 114, 78, 255), (48, 42, 46, 255), (238, 196, 98, 255), 'fighter'),
     }
     for sp, (p, s, a, sh) in pokemon_specs.items():
         build_pokemon_sprite(sp, p, s, a, sh, is_back=False).save(os.path.join(OUT_POKE, f'{sp}_front.png'))

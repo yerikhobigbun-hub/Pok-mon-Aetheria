@@ -8,14 +8,20 @@ export type TileKind =
   | 'floor_wood'
   | 'floor_lab'
   | 'floor_gym'
+  | 'floor_sand'
+  | 'sand'
+  | 'sandstone'
+  | 'cactus'
   | 'door'
   | 'roof_red'
   | 'roof_blue'
   | 'roof_green'
+  | 'roof_amber'
   | 'carpet'
   | 'table'
   | 'bed'
   | 'heal_pad'
+  | 'pc_terminal'
   | 'sign'
   | 'flower'
   | 'pillar';
@@ -36,7 +42,20 @@ export interface MapNpc {
   x: number;
   y: number;
   facing: 'down' | 'up' | 'left' | 'right';
-  kind: 'story_dito' | 'starter_table' | 'healer' | 'rival_michael' | 'boss_alvaro' | 'gym_kenny_eci' | 'villager' | 'sign_map' | 'diary_save';
+  kind:
+    | 'story_dito'
+    | 'starter_table'
+    | 'healer'
+    | 'mart_clerk'
+    | 'pc_terminal'
+    | 'rival_michael'
+    | 'boss_alvaro'
+    | 'gym_kenny_eci'
+    | 'shattered_scout'
+    | 'gym_fidel'
+    | 'villager'
+    | 'sign_map'
+    | 'diary_save';
   nameId: string;
   nameEn: string;
   dialogueId?: string[];
@@ -69,11 +88,15 @@ export const SOLID_TILES: Set<TileKind> = new Set([
   'water',
   'tree',
   'wall',
+  'sandstone',
+  'cactus',
   'roof_red',
   'roof_blue',
   'roof_green',
+  'roof_amber',
   'table',
   'bed',
+  'pc_terminal',
   'sign',
   'pillar',
 ]);
@@ -205,6 +228,16 @@ export const MAPS: Record<string, GameMapData> = {
         nameEn: 'Pokémon Center Healer',
       },
       {
+        id: 'verdant_mart',
+        characterId: 'mart_clerk',
+        x: 13,
+        y: 6,
+        facing: 'down',
+        kind: 'mart_clerk',
+        nameId: 'Poké Mart Verdant',
+        nameEn: 'Verdant Poké Mart',
+      },
+      {
         id: 'verdant_villager',
         characterId: 'eci',
         x: 7,
@@ -240,6 +273,7 @@ export const MAPS: Record<string, GameMapData> = {
       'C': 'carpet',
       'D': 'door',
       'H': 'heal_pad',
+      'K': 'pc_terminal',
     },
     rows: [
       '#############',
@@ -250,7 +284,7 @@ export const MAPS: Record<string, GameMapData> = {
       '#...........#',
       '#....CCC....#',
       '#....CCC....#',
-      '#..H.....T..#',
+      '#..H.....K..#',
       '#...........#',
       '#.....D.....#',
       '#############',
@@ -296,6 +330,16 @@ export const MAPS: Record<string, GameMapData> = {
         nameId: 'Mesin Pemulihan Lab',
         nameEn: 'Lab Healing Station',
       },
+      {
+        id: 'lab_pc',
+        characterId: 'healer',
+        x: 9,
+        y: 8,
+        facing: 'down',
+        kind: 'pc_terminal',
+        nameId: 'Terminal PC Box',
+        nameEn: 'PC Box Terminal',
+      },
     ],
   },
 
@@ -317,7 +361,7 @@ export const MAPS: Record<string, GameMapData> = {
       'P': 'pillar',
     },
     rows: [
-      'TTTTTTTTTTTTTTTTTTTT',
+      'TTTTTTTTT..TTTTTTTTT',
       'T,,,,P........P,,,,T',
       'T,wwww........wwww,T',
       'T,wwww...ff...wwww,T',
@@ -335,6 +379,8 @@ export const MAPS: Record<string, GameMapData> = {
       'TTTTTTTTT..TTTTTTTTT',
     ],
     warps: [
+      { x: 9, y: 0, targetMapId: 'everlight_plains', targetX: 9, targetY: 14, targetFacing: 'up' },
+      { x: 10, y: 0, targetMapId: 'everlight_plains', targetX: 10, targetY: 14, targetFacing: 'up' },
       { x: 9, y: 15, targetMapId: 'verdant_town', targetX: 10, targetY: 1, targetFacing: 'down' },
       { x: 10, y: 15, targetMapId: 'verdant_town', targetX: 11, targetY: 1, targetFacing: 'down' },
     ],
@@ -432,6 +478,252 @@ export const MAPS: Record<string, GameMapData> = {
         kind: 'gym_kenny_eci',
         nameId: 'Kenny & Eci',
         nameEn: 'Kenny & Eci',
+      },
+    ],
+  },
+
+  everlight_plains: {
+    id: 'everlight_plains',
+    nameId: 'Everlight Plains',
+    nameEn: 'Everlight Plains',
+    isOutdoor: true,
+    bgmTrackId: 'bw_route_1',
+    width: 20,
+    height: 16,
+    legend: {
+      'T': 'tree',
+      'R': 'sandstone',
+      ',': 'grass',
+      's': 'sand',
+      'w': 'tall_grass',
+      '.': 'path',
+      'f': 'flower',
+      'c': 'cactus',
+    },
+    rows: [
+      'RRRRRRRRR..RRRRRRRRR',
+      'Rsssc,,,,..,,,,csssR',
+      'Rsswww,,,..,,,wwwssR',
+      'Rswwww,,,..,,,wwwwsR',
+      'Rss,,,f,,..,,,f,,ssR',
+      'R,,,,wwww..wwww,,,,R',
+      'R,,,,wwww..wwww,,,,R',
+      'T,,,,,,,,..,,,,,,,,T',
+      'T,wwwww,,..,,,wwww,T',
+      'T,wwwww,,..,,,wwww,T',
+      'T,,,f,,,,..,,,,f,,,T',
+      'T,wwww,,,..,,,wwww,T',
+      'T,wwww,,,..,,,wwww,T',
+      'T,,,,,,,,..,,,,,,,,T',
+      'T,,,,,,,,..,,,,,,,,T',
+      'TTTTTTTTT..TTTTTTTTT',
+    ],
+    warps: [
+      { x: 9, y: 0, targetMapId: 'dunecrest_city', targetX: 10, targetY: 14, targetFacing: 'up' },
+      { x: 10, y: 0, targetMapId: 'dunecrest_city', targetX: 11, targetY: 14, targetFacing: 'up' },
+      { x: 9, y: 15, targetMapId: 'everlight_route_1', targetX: 9, targetY: 1, targetFacing: 'down' },
+      { x: 10, y: 15, targetMapId: 'everlight_route_1', targetX: 10, targetY: 1, targetFacing: 'down' },
+    ],
+    npcs: [
+      {
+        id: 'plains_shattered_scout',
+        characterId: 'shattered_grunt',
+        x: 9,
+        y: 5,
+        facing: 'down',
+        kind: 'shattered_scout',
+        nameId: 'Pengintai Shattered',
+        nameEn: 'Shattered Scout',
+      },
+      {
+        id: 'plains_traveler',
+        characterId: 'michael',
+        x: 12,
+        y: 12,
+        facing: 'left',
+        kind: 'villager',
+        nameId: 'Penjelajah Everlight',
+        nameEn: 'Everlight Explorer',
+        dialogueId: [
+          'Cahaya matahari di Everlight Plains sangat cerah! Pokémon Fire & Ground seperti Numel dan Sandile sering muncul di sini.',
+          'Teruslah ke utara menuju Dunecrest City untuk menantang Gym ke-2 bertipe Ground milik Fidel!',
+        ],
+        dialogueEn: [
+          'Sunlight shines brightly over Everlight Plains! Fire & Ground Pokémon like Numel and Sandile appear often here.',
+          'Head north to Dunecrest City to challenge Fidel’s Ground-type 2nd Gym!',
+        ],
+      },
+    ],
+    wildEncounters: [
+      { speciesId: 'sandile', minLevel: 8, maxLevel: 11, weight: 30 },
+      { speciesId: 'numel', minLevel: 8, maxLevel: 11, weight: 25 },
+      { speciesId: 'trapinch', minLevel: 8, maxLevel: 10, weight: 20 },
+      { speciesId: 'swablu', minLevel: 9, maxLevel: 11, weight: 15 },
+      { speciesId: 'hippopotas', minLevel: 10, maxLevel: 12, weight: 10 },
+    ],
+  },
+
+  dunecrest_city: {
+    id: 'dunecrest_city',
+    nameId: 'Dunecrest City',
+    nameEn: 'Dunecrest City',
+    isOutdoor: true,
+    bgmTrackId: 'fan_mystery_puzzle',
+    width: 22,
+    height: 16,
+    legend: {
+      'R': 'sandstone',
+      's': 'sand',
+      ',': 'grass',
+      '.': 'path',
+      '~': 'water',
+      'c': 'cactus',
+      'A': 'roof_amber',
+      'B': 'roof_blue',
+      '#': 'wall',
+      'D': 'door',
+      'K': 'pc_terminal',
+      'S': 'sign',
+    },
+    rows: [
+      'RRRRRRRRRRRRRRRRRRRRRR',
+      'Rsssc,,,,,,,,,,,,csssR',
+      'Rs,AAAA,,,,ss,,,BBBBsR',
+      'Rs,A##A,,,,ss,,,B##BsR',
+      'Rs,#D##,,,,ss,,,##D#sR',
+      'Rs,,..,,,,,..,,,,,..sR',
+      'Rs,,................sR',
+      'Rs,,s..c...S....K...sR',
+      'Rs,,s...............sR',
+      'Rs,,s...~~~~~~......sR',
+      'Rs,,s..~~~~~~~~.....sR',
+      'Rs,,s...~~~~~~......sR',
+      'Rs,,c,,,,,....,,,,c.sR',
+      'Rsssssssss....sssssssR',
+      'Rsssssssss....sssssssR',
+      'RRRRRRRRRR..RRRRRRRRRR',
+    ],
+    warps: [
+      // South exit back to Everlight Plains
+      { x: 10, y: 15, targetMapId: 'everlight_plains', targetX: 9, targetY: 1, targetFacing: 'down' },
+      { x: 11, y: 15, targetMapId: 'everlight_plains', targetX: 10, targetY: 1, targetFacing: 'down' },
+      // Dunecrest Gym (top-left amber roof)
+      { x: 4, y: 4, targetMapId: 'dunecrest_gym', targetX: 6, targetY: 10, targetFacing: 'up' },
+      // Dunecrest Field Research Post (top-right blue roof -> returns outside or acts as center)
+      { x: 18, y: 4, targetMapId: 'dunecrest_city', targetX: 18, targetY: 5, targetFacing: 'down' },
+    ],
+    npcs: [
+      {
+        id: 'dunecrest_healer',
+        characterId: 'healer',
+        x: 16,
+        y: 6,
+        facing: 'down',
+        kind: 'healer',
+        nameId: 'Perawat Oasis Dunecrest',
+        nameEn: 'Dunecrest Oasis Healer',
+      },
+      {
+        id: 'dunecrest_mart',
+        characterId: 'mart_clerk',
+        x: 13,
+        y: 6,
+        facing: 'down',
+        kind: 'mart_clerk',
+        nameId: 'Poké Mart Dunecrest',
+        nameEn: 'Dunecrest Poké Mart',
+      },
+      {
+        id: 'dunecrest_pc',
+        characterId: 'healer',
+        x: 16,
+        y: 7,
+        facing: 'down',
+        kind: 'pc_terminal',
+        nameId: 'Terminal PC Dunecrest',
+        nameEn: 'Dunecrest PC Terminal',
+      },
+      {
+        id: 'dunecrest_map_sign',
+        characterId: 'healer',
+        x: 11,
+        y: 7,
+        facing: 'down',
+        kind: 'sign_map',
+        nameId: 'Papan Peta Dunecrest',
+        nameEn: 'Dunecrest Map Board',
+      },
+      {
+        id: 'dunecrest_resident',
+        characterId: 'fidel',
+        x: 7,
+        y: 8,
+        facing: 'right',
+        kind: 'villager',
+        nameId: 'Geolog Dunecrest',
+        nameEn: 'Dunecrest Geologist',
+        dialogueId: [
+          'Selamat datang di Dunecrest City! Pemimpin Gym Fidel sedang menyelidiki getaran aneh di bawah gurun.',
+          'Siapkan timmu di Poké Mart dan PC Box sebelum memasuki Dunecrest Gym di barat laut—badai pasir di sana sangat kuat!',
+        ],
+        dialogueEn: [
+          'Welcome to Dunecrest City! Gym Leader Fidel is investigating strange seismic tremors beneath the desert.',
+          'Stock up at the Poké Mart and organize your PC Box before entering Dunecrest Gym to the northwest—its sandstorm is fierce!',
+        ],
+      },
+    ],
+  },
+
+  dunecrest_gym: {
+    id: 'dunecrest_gym',
+    nameId: 'Dunecrest Gym — Tipe Ground',
+    nameEn: 'Dunecrest Gym — Ground Type',
+    isOutdoor: false,
+    bgmTrackId: 'fan_vs_ground_gym',
+    width: 13,
+    height: 12,
+    legend: {
+      '#': 'sandstone',
+      '.': 'floor_sand',
+      'P': 'pillar',
+      'C': 'carpet',
+      'D': 'door',
+      'c': 'cactus',
+    },
+    rows: [
+      '#############',
+      '#cP.......Pc#',
+      '#....CCC....#',
+      '#....CCC....#',
+      '#..P.....P..#',
+      '#...........#',
+      '#..P.....P..#',
+      '#....CCC....#',
+      '#....CCC....#',
+      '#cP.......Pc#',
+      '#.....D.....#',
+      '#############',
+    ],
+    warps: [
+      {
+        x: 6,
+        y: 10,
+        targetMapId: 'dunecrest_city',
+        targetX: 4,
+        targetY: 5,
+        targetFacing: 'down',
+      },
+    ],
+    npcs: [
+      {
+        id: 'gym_fidel_npc',
+        characterId: 'fidel',
+        x: 6,
+        y: 2,
+        facing: 'down',
+        kind: 'gym_fidel',
+        nameId: 'Pemimpin Gym Fidel',
+        nameEn: 'Gym Leader Fidel',
       },
     ],
   },

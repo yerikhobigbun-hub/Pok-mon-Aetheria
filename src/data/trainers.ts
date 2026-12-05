@@ -164,6 +164,86 @@ export const TRAINERS: Record<string, TrainerData> = {
       'Eci: Take the Verdant Badge! We also preserved a copy of the ancient dragon inscription for Professor Dito.',
     ],
   },
+  shattered_plains_scout: {
+    id: 'shattered_plains_scout',
+    name: 'Pengintai Shattered',
+    titleId: 'Unit Penggalian Shattered — Everlight Plains',
+    titleEn: 'Shattered Excavation Scout — Everlight Plains',
+    isDoubleBattle: false,
+    characterIds: ['shattered_grunt'],
+    bgmTrackId: 'fan_vs_shattered',
+    victoryBgmTrackId: 'bw_victory_trainer',
+    weather: 'sun',
+    rewardMoney: 900,
+    scaling: {
+      enabled: true,
+      referencePartyAverage: 12,
+      scalingFactor: 0.85,
+      difficulty: 'normal',
+      storyMinimum: 10,
+      storyMaximum: 22,
+    },
+    team: [
+      { speciesId: 'numel', baseLevel: 12 },
+      { speciesId: 'baltoy', baseLevel: 13 },
+    ],
+    introDialogueId: [
+      'Pengintai Shattered: Berhenti! Pemimpin Alvaro memerintahkan kami memetakan getaran bawah tanah menuju Dunecrest!',
+      'Pengintai Shattered: Jangan ganggu penggalian ruang Ancient Relic!',
+    ],
+    introDialogueEn: [
+      'Shattered Scout: Halt! Leader Alvaro ordered us to map the underground tremors leading to Dunecrest!',
+      'Shattered Scout: Stay out of our Ancient Relic excavation!',
+    ],
+    defeatDialogueId: [
+      'Pengintai Shattered: Gawat! Pemimpin Gym Fidel pasti sudah mendeteksi getaran ini di Dunecrest City!',
+    ],
+    defeatDialogueEn: [
+      'Shattered Scout: Blast it! Gym Leader Fidel must have already detected these tremors in Dunecrest City!',
+    ],
+  },
+  dunecrest_gym_fidel: {
+    id: 'dunecrest_gym_fidel',
+    name: 'Fidel',
+    titleId: 'Pemimpin Dunecrest Gym (Ground)',
+    titleEn: 'Dunecrest Gym Leader (Ground)',
+    isDoubleBattle: false,
+    characterIds: ['fidel'],
+    bgmTrackId: 'fan_vs_ground_gym',
+    victoryBgmTrackId: 'bw_victory_gym',
+    weather: 'sandstorm',
+    rewardMoney: 2400,
+    badgeId: 'dune_badge',
+    scaling: {
+      enabled: true,
+      referencePartyAverage: 15,
+      scalingFactor: 0.85,
+      difficulty: 'gym',
+      storyMinimum: 13,
+      storyMaximum: 28,
+    },
+    team: [
+      { speciesId: 'hippopotas', baseLevel: 14, moves: ['sand_tomb', 'bite', 'bulldoze'] },
+      { speciesId: 'trapinch', baseLevel: 15, moves: ['sand_tomb', 'bulldoze', 'bite'] },
+      { speciesId: 'krokorok', baseLevel: 17, moves: ['bulldoze', 'crunch', 'rock_slide'] },
+    ],
+    introDialogueId: [
+      'Fidel: Aku Fidel, penjaga rute geologi Dunecrest. Penggalian Shattered mengguncang lempeng bawah tanah.',
+      'Fidel: Sebelum kita menghentikan mereka, tunjukkan apakah timmu mampu bertahan di tengah Badai Pasir Dunecrest Gym!',
+    ],
+    introDialogueEn: [
+      "Fidel: I'm Fidel, guardian of Dunecrest's geological routes. Shattered's excavation is shaking the bedrock.",
+      'Fidel: Before we stop them, prove your team can endure the Sandstorm of Dunecrest Gym!',
+    ],
+    defeatDialogueId: [
+      'Fidel: Ketangguhan yang luar biasa! Kamu pantas menerima Dune Badge!',
+      'Fidel: Aku akan mengirim sampel mineral penggalian Shattered ke Profesor Dito segera.',
+    ],
+    defeatDialogueEn: [
+      'Fidel: Extraordinary resilience! You have earned the Dune Badge!',
+      'Fidel: I will send mineral samples from Shattered’s excavation site to Professor Dito right away.',
+    ],
+  },
 };
 
 export function getTrainer(id: string): TrainerData {

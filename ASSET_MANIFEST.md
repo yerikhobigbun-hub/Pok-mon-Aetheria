@@ -21,12 +21,14 @@ All original assets imported from `Pokemon.Aetheria22.zip` are preserved untouch
 | **Verdant Gym Kenny & Eci** | Battle & Walk Sheets | `kenny_*.png`, `eci_*.png` | `128×160` & `96×160` | Generated Pixel-Art Placeholder (Gen V style) |
 | **Shattered Grunt** | Battle & Walk Sheets | `shattered_grunt_*.png` | `128×160` & `96×160` | Generated Pixel-Art Placeholder (Gen V style) |
 | **Pokémon Center Healer** | Battle & Walk Sheets | `healer_battle.png`, `healer_sheet.png` | `128×160` & `96×160` | Generated Pixel-Art Placeholder (Gen V style) |
+| **Dunecrest Gym Leader Fidel** | Battle & Walk Sheets | `fidel_battle.png`, `fidel_sheet.png` | `128×160` & `96×160` | Generated Pixel-Art Placeholder (Gen V style) |
+| **Poké Mart Clerk** | Battle & Walk Sheets | `mart_clerk_battle.png`, `mart_clerk_sheet.png` | `128×160` & `96×160` | Generated Pixel-Art Placeholder (Gen V style) |
 
 ---
 
 ## 2. Pokémon Sprites (`public/assets/sprites/pokemon/`)
-17 species (`96×96` nearest-neighbor pixel-art front & back pairs, 34 files total):  
-`charmander`, `charmeleon`, `bulbasaur`, `ivysaur`, `squirtle`, `wartortle`, `pidgey`, `sentret`, `hoppip`, `caterpie`, `eevee`, `shuppet`, `sandile`, `riolu`, `magnemite`, `swablu`, `rayquaza`.
+22 species (`96×96` nearest-neighbor pixel-art front & back pairs, 44 files total):  
+`charmander`, `charmeleon`, `bulbasaur`, `ivysaur`, `squirtle`, `wartortle`, `pidgey`, `sentret`, `hoppip`, `caterpie`, `eevee`, `shuppet`, `sandile`, `riolu`, `magnemite`, `swablu`, `rayquaza`, `trapinch`, `hippopotas`, `numel`, `baltoy`, `krokorok`.
 
 ---
 

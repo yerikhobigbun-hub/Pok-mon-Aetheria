@@ -662,9 +662,14 @@ export class BattleEngine {
     let atkStat = isPhysical
       ? attacker.pokemon.stats.atk * stageMultiplier(attacker.stages.atk)
       : attacker.pokemon.stats.spAtk * stageMultiplier(attacker.stages.spAtk);
-    const defStat = isPhysical
+    let defStat = isPhysical
       ? defender.pokemon.stats.def * stageMultiplier(defender.stages.def)
       : defender.pokemon.stats.spDef * stageMultiplier(defender.stages.spDef);
+
+    // Classic Sandstorm rule: Rock-type Pokémon gain 1.5x SpDef in Sandstorm
+    if (!isPhysical && this.weather === 'sandstorm' && defSpecies.types.includes('rock')) {
+      defStat *= 1.5;
+    }
 
     if (isPhysical && attacker.pokemon.status === 'burn') {
       atkStat *= 0.5;
@@ -797,6 +802,27 @@ export class BattleEngine {
       }
       if (healedAny) {
         events.push({ type: 'terrain', messageKey: 'terrainActive' });
+      }
+    }
+
+    if (this.weather === 'sandstorm') {
+      let buffetedAny = false;
+      for (const s of allSlots) {
+        if (s.pokemon.isFainted) continue;
+        const sp = getSpecies(s.pokemon.speciesId);
+        const immune =
+          sp.types.includes('rock') || sp.types.includes('ground') || sp.types.includes('steel');
+        if (!immune) {
+          const chip = Math.max(1, Math.floor(s.pokemon.maxHp / 16));
+          s.pokemon.currentHp = Math.max(0, s.pokemon.currentHp - chip);
+          buffetedAny = true;
+          if (s.pokemon.currentHp <= 0) {
+            this.handleFaint(s, events);
+          }
+        }
+      }
+      if (buffetedAny) {
+        events.push({ type: 'terrain', messageKey: 'sandstormBuffet' });
       }
     }
 

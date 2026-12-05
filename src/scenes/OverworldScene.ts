@@ -23,14 +23,20 @@ const TILE_COLORS: Record<TileKind, number> = {
   floor_wood: 0xb98d5e,
   floor_lab: 0xd7e1ed,
   floor_gym: 0x62a95c,
+  floor_sand: 0xdcb97b,
+  sand: 0xe6c88a,
+  sandstone: 0x9c6638,
+  cactus: 0xe6c88a,
   door: 0xf59e0b,
   roof_red: 0xb84a39,
   roof_blue: 0x2563eb,
   roof_green: 0x15803d,
+  roof_amber: 0xc26d27,
   carpet: 0x7c3aed,
   table: 0x94a3b8,
   bed: 0xe11d48,
   heal_pad: 0x10b981,
+  pc_terminal: 0x1e293b,
   sign: 0x92400e,
   flower: 0x60b657,
   pillar: 0x64748b,
@@ -198,9 +204,32 @@ export class OverworldScene extends Phaser.Scene {
         } else if (tile === 'path') {
           g.lineStyle(1, 0xc4ab76, 0.45);
           g.strokeRect(px + 1, py + 1, TILE_SIZE - 2, TILE_SIZE - 2);
-        } else if (tile === 'roof_red' || tile === 'roof_blue' || tile === 'roof_green') {
+        } else if (tile === 'roof_red' || tile === 'roof_blue' || tile === 'roof_green' || tile === 'roof_amber') {
           g.fillStyle(0x0f172a, 0.25);
           g.fillRect(px, py + TILE_SIZE - 6, TILE_SIZE, 6);
+        } else if (tile === 'sand' || tile === 'floor_sand') {
+          g.fillStyle(0xcfa664, 0.55);
+          if ((x + y) % 2 === 0) g.fillRect(px + 8, py + 14, 12, 2);
+          g.fillRect(px + 20, py + 28, 10, 2);
+        } else if (tile === 'sandstone') {
+          g.fillStyle(0x7c4a24, 1);
+          g.fillRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+          g.fillStyle(0xb57a45, 1);
+          g.fillRect(px + 4, py + 4, TILE_SIZE - 8, 10);
+        } else if (tile === 'cactus') {
+          g.fillStyle(0x2f7d40, 1);
+          g.fillRect(px + 16, py + 6, 8, 28);
+          g.fillRect(px + 9, py + 14, 7, 6);
+          g.fillRect(px + 9, py + 10, 4, 8);
+          g.fillRect(px + 24, py + 18, 7, 6);
+          g.fillRect(px + 27, py + 12, 4, 10);
+        } else if (tile === 'pc_terminal') {
+          g.fillStyle(0x475569, 1);
+          g.fillRect(px + 6, py + 4, TILE_SIZE - 12, TILE_SIZE - 6);
+          g.fillStyle(0x38bdf8, 1);
+          g.fillRect(px + 10, py + 8, TILE_SIZE - 20, 14);
+          g.fillStyle(0x94a3b8, 1);
+          g.fillRect(px + 10, py + 26, TILE_SIZE - 20, 4);
         } else if (tile === 'door') {
           g.fillStyle(0x78350f, 1);
           g.fillRect(px + 8, py + 4, TILE_SIZE - 16, TILE_SIZE - 6);
@@ -248,7 +277,15 @@ export class OverworldScene extends Phaser.Scene {
       this.addMapSign(4.5, 7.2, 'HOME');
       this.addMapSign(10.5, 0.5, '↑ EVERLIGHT ROUTE 1');
     } else if (this.mapData.id === 'everlight_route_1') {
+      this.addMapSign(9.5, 0.5, '↑ EVERLIGHT PLAINS');
       this.addMapSign(9.5, 15.2, '↓ VERDANT TOWN');
+    } else if (this.mapData.id === 'everlight_plains') {
+      this.addMapSign(9.5, 0.5, '↑ DUNECREST CITY');
+      this.addMapSign(9.5, 15.2, '↓ EVERLIGHT ROUTE 1');
+    } else if (this.mapData.id === 'dunecrest_city') {
+      this.addMapSign(4.5, 2.2, 'DUNECREST GYM (GROUND)');
+      this.addMapSign(16.5, 2.2, 'OASIS CENTER & MART');
+      this.addMapSign(10.5, 15.2, '↓ EVERLIGHT PLAINS');
     }
   }
 
@@ -269,8 +306,13 @@ export class OverworldScene extends Phaser.Scene {
   private spawnNpcs(): void {
     const dirFrameMap: Record<Direction, number> = { down: 0, left: 3, right: 6, up: 9 };
     for (const npc of this.mapData.npcs) {
-      // Non-character interactables (starter table, diary, map sign) don't need a human sprite
-      if (npc.kind === 'starter_table' || npc.kind === 'sign_map' || npc.kind === 'diary_save') {
+      // Non-character interactables (starter table, diary, map sign, PC terminal) don't need a human sprite
+      if (
+        npc.kind === 'starter_table' ||
+        npc.kind === 'sign_map' ||
+        npc.kind === 'diary_save' ||
+        npc.kind === 'pc_terminal'
+      ) {
         this.npcEntities.push({ data: npc });
         continue;
       }
@@ -470,6 +512,15 @@ export class OverworldScene extends Phaser.Scene {
     });
   }
 
+  private askChoice(speaker: string | null, text: string, choices: Array<{ label: string; value: string }>): Promise<string> {
+    return new Promise((resolve) => {
+      this.stepAdvance = undefined;
+      overlayManager.showDialogue(speaker, text, choices, (val) => {
+        resolve(val ?? choices[0].value);
+      });
+    });
+  }
+
   private async showSimpleMessage(speaker: string | null, text: string): Promise<void> {
     this.isCutsceneActive = true;
     await this.say(speaker, text);
@@ -485,6 +536,18 @@ export class OverworldScene extends Phaser.Scene {
     if (npc.kind === 'sign_map') {
       this.isCutsceneActive = false;
       overlayManager.openMap();
+      return;
+    }
+
+    if (npc.kind === 'mart_clerk') {
+      this.isCutsceneActive = false;
+      overlayManager.openShop();
+      return;
+    }
+
+    if (npc.kind === 'pc_terminal') {
+      this.isCutsceneActive = false;
+      overlayManager.openPcBox();
       return;
     }
 
@@ -551,6 +614,16 @@ export class OverworldScene extends Phaser.Scene {
       return;
     }
 
+    if (npc.kind === 'shattered_scout') {
+      await this.runTrainerEncounter('shattered_plains_scout', 'shattered_grunt');
+      return;
+    }
+
+    if (npc.kind === 'gym_fidel') {
+      await this.runTrainerEncounter('dunecrest_gym_fidel', 'fidel');
+      return;
+    }
+
     const lines = getLanguage() === 'en' ? npc.dialogueEn : npc.dialogueId;
     for (const line of lines ?? []) {
       await this.say(displayName, line);
@@ -569,7 +642,7 @@ export class OverworldScene extends Phaser.Scene {
     }
 
     const trainer = getTrainer(trainerId);
-    const introLines = getLanguage() === 'en' ? trainer.introDialogueEn : trainer.introDialogueId;
+    const alreadyDefeated = st.defeatedTrainers.includes(trainer.id);
 
     if (charB) {
       this.vnStage?.enter(charA, { variant: 'chibi', slot: 'left', mirrored: false });
@@ -578,8 +651,27 @@ export class OverworldScene extends Phaser.Scene {
       this.vnStage?.enter(charA, { variant: 'chibi', slot: 'center' });
     }
 
-    for (const line of introLines) {
-      await this.say(trainer.name, line);
+    // Rematch mode: showcases live Dynamic Trainer Level recalculation against current party!
+    if (alreadyDefeated) {
+      const choice = await this.askChoice(
+        trainer.name,
+        t('rematchPrompt', { trainer: trainer.name }),
+        [
+          { label: t('rematchYes'), value: 'yes' },
+          { label: t('rematchNo'), value: 'no' },
+        ]
+      );
+      if (choice !== 'yes') {
+        this.vnStage?.clear();
+        overlayManager.hideDialogue();
+        this.isCutsceneActive = false;
+        return;
+      }
+    } else {
+      const introLines = getLanguage() === 'en' ? trainer.introDialogueEn : trainer.introDialogueId;
+      for (const line of introLines) {
+        await this.say(trainer.name, line);
+      }
     }
 
     this.vnStage?.clear();

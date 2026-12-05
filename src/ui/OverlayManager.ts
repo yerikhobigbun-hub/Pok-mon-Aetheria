@@ -1,5 +1,5 @@
 import { getSpecies } from '../data/pokemon';
-import { onLanguageChange, t } from '../i18n/i18n';
+import { getLanguage, onLanguageChange, t } from '../i18n/i18n';
 import { audioManager } from '../systems/audioManager';
 import { gameState } from '../systems/gameState';
 import { getExpForLevel, MAX_LEVEL } from '../systems/progression';
@@ -9,7 +9,13 @@ import {
   markSettingsClosed,
   updateSettings,
 } from '../systems/settings';
-import type { LanguageCode, PokemonInstance } from '../types';
+import {
+  buyShopItem,
+  depositToPcBox,
+  SHOP_CATALOG,
+  withdrawFromPcBox,
+} from '../systems/shopAndPc';
+import type { InventoryState, LanguageCode, PokemonInstance } from '../types';
 
 export interface DialogueChoice {
   label: string;
@@ -23,7 +29,7 @@ class OverlayManager {
   private hudEl: HTMLElement | null = null;
   private dialogueEl: HTMLElement | null = null;
 
-  private activeModal: 'none' | 'settings' | 'party' | 'map' | 'starter' | 'name_input' = 'none';
+  private activeModal: 'none' | 'settings' | 'party' | 'map' | 'starter' | 'name_input' | 'shop' | 'pc_box' = 'none';
   private onReturnToTitleCb?: () => void;
   private hudVisible = false;
   private toastTimer?: number;
@@ -52,11 +58,19 @@ class OverlayManager {
       if (this.activeModal === 'settings') this.renderSettingsModal();
       if (this.activeModal === 'party') this.renderPartyModal();
       if (this.activeModal === 'map') this.renderMapModal();
+      if (this.activeModal === 'shop') this.renderShopModal();
+      if (this.activeModal === 'pc_box') this.renderPcBoxModal();
     });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' || e.key === 'x' || e.key === 'X') {
-        if (this.activeModal === 'settings' || this.activeModal === 'party' || this.activeModal === 'map') {
+        if (
+          this.activeModal === 'settings' ||
+          this.activeModal === 'party' ||
+          this.activeModal === 'map' ||
+          this.activeModal === 'shop' ||
+          this.activeModal === 'pc_box'
+        ) {
           e.preventDefault();
           e.stopPropagation();
           this.closeModal();
@@ -97,6 +111,8 @@ class OverlayManager {
     if (!flags.ditoOpeningBattleDone) return t('questDefendLab');
     if (!flags.alvaroRoute1EncounterDone) return t('questExploreRoute1');
     if (!flags.verdantGymDefeated) return t('questChallengeGym');
+    if (!flags.shatteredPlainsDone) return t('questExploreDunecrest');
+    if (!flags.dunecrestGymDefeated) return t('questChallengeDunecrestGym');
     return t('questDemoComplete');
   }
 
@@ -112,6 +128,7 @@ class OverlayManager {
         <div class="hud-stat">${t('badgesLabel')}: <strong>${st.badges.length}</strong></div>
         <div class="hud-stat">₽<strong>${st.money}</strong></div>
         <button class="hud-btn" id="btn-hud-party">${t('partyButton')} (${st.party.length})</button>
+        <button class="hud-btn" id="btn-hud-pc">${t('pcButton')} (${st.pcBox.length})</button>
         <button class="hud-btn" id="btn-hud-map">${t('mapButton')}</button>
         <button class="hud-btn" id="btn-hud-save">${t('saveButton')}</button>
         <button class="hud-btn primary" id="btn-hud-settings">${t('settingsButton')}</button>
@@ -119,6 +136,7 @@ class OverlayManager {
     `;
 
     this.hudEl.querySelector('#btn-hud-party')?.addEventListener('click', () => this.openParty());
+    this.hudEl.querySelector('#btn-hud-pc')?.addEventListener('click', () => this.openPcBox());
     this.hudEl.querySelector('#btn-hud-map')?.addEventListener('click', () => this.openMap());
     this.hudEl.querySelector('#btn-hud-save')?.addEventListener('click', () => {
       const res = gameState.saveToStorage();
@@ -309,6 +327,159 @@ class OverlayManager {
     this.activeModal = 'map';
     audioManager.playSfx('ui_select');
     this.renderMapModal();
+  }
+
+  public openShop(): void {
+    this.activeModal = 'shop';
+    audioManager.playSfx('ui_select');
+    this.renderShopModal();
+  }
+
+  private renderShopModal(): void {
+    if (!this.modalEl) return;
+    const st = gameState.getState();
+    const isEn = getLanguage() === 'en';
+    this.modalEl.classList.remove('hidden');
+
+    const rows = SHOP_CATALOG.map((item) => {
+      const owned = st.inventory[item.id] ?? 0;
+      const affordable = st.money >= item.price;
+      return `
+        <div class="party-card" style="justify-content:space-between;">
+          <div style="flex:1;">
+            <strong>${isEn ? item.nameEn : item.nameId}</strong>
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${isEn ? item.descEn : item.descId}</div>
+            <div style="font-size:11px;color:#93c5fd;margin-top:4px;">${t('ownedLabel')}: <strong>${owned}</strong> • ₽${item.price}</div>
+          </div>
+          <button class="action-btn ${affordable ? 'primary' : 'secondary'}" data-buy="${item.id}" ${!affordable ? 'disabled style="opacity:0.45;"' : ''}>
+            ${t('buyButton')} (₽${item.price})
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    this.modalEl.innerHTML = `
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <h2>${t('shopTitle')} — ₽${st.money}</h2>
+          <button class="icon-close" id="btn-close-modal">✕</button>
+        </div>
+        <p class="starter-sub" style="margin-bottom:12px;">${t('shopWelcome')}</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">${rows}</div>
+        <div class="modal-footer">
+          <button class="action-btn primary" id="btn-close-bottom">${t('close')}</button>
+        </div>
+      </div>
+    `;
+
+    this.modalEl.querySelector('#btn-close-modal')?.addEventListener('click', () => this.closeModal());
+    this.modalEl.querySelector('#btn-close-bottom')?.addEventListener('click', () => this.closeModal());
+    this.modalEl.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.dataset.buy as keyof InventoryState;
+        const entry = SHOP_CATALOG.find((e) => e.id === itemId);
+        const res = buyShopItem(st, itemId, 1);
+        if (res.ok && entry) {
+          audioManager.playSfx('ui_confirm');
+          gameState.saveToStorage();
+          this.showToast(t('boughtToast', { item: isEn ? entry.nameEn : entry.nameId, money: st.money }), 1800);
+          this.renderHud();
+          this.renderShopModal();
+        } else {
+          this.showToast(t('insufficientFundsToast'), 1800);
+        }
+      });
+    });
+  }
+
+  public openPcBox(): void {
+    this.activeModal = 'pc_box';
+    audioManager.playSfx('ui_select');
+    this.renderPcBoxModal();
+  }
+
+  private renderPcBoxModal(): void {
+    if (!this.modalEl) return;
+    const st = gameState.getState();
+    this.modalEl.classList.remove('hidden');
+
+    const renderList = (list: PokemonInstance[], mode: 'party' | 'pc') => {
+      if (list.length === 0) {
+        return `<p class="empty-msg" style="color:#94a3b8;font-size:13px;">${mode === 'party' ? t('emptyParty') : t('pcEmptyBox')}</p>`;
+      }
+      return list
+        .map((p, idx) => {
+          const sp = getSpecies(p.speciesId);
+          return `
+            <div class="party-card" style="padding:8px 10px;">
+              <img class="pixel-sprite" style="width:48px;height:48px;" src="/assets/sprites/pokemon/${sp.id}_front.png" alt="${sp.name}" />
+              <div style="flex:1;">
+                <strong>${sp.name}</strong> <span class="lv-badge">${t('lvShort')}${p.level}</span>
+                <div style="font-size:11px;color:#cbd5e1;">${t('hpShort')} ${p.currentHp}/${p.maxHp}</div>
+              </div>
+              <button class="action-btn ${mode === 'party' ? 'secondary' : 'primary'}" data-${mode === 'party' ? 'deposit' : 'withdraw'}="${idx}">
+                ${mode === 'party' ? t('depositButton') : t('withdrawButton')}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    };
+
+    this.modalEl.innerHTML = `
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <h2>${t('pcBoxTitle')}</h2>
+          <button class="icon-close" id="btn-close-modal">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:14px;color:#93c5fd;">${t('pcActivePartyHeading')} (${st.party.length}/6)</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">${renderList(st.party, 'party')}</div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 8px;font-size:14px;color:#fde68a;">${t('pcStoredHeading')} (${st.pcBox.length})</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">${renderList(st.pcBox, 'pc')}</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="action-btn primary" id="btn-close-bottom">${t('close')}</button>
+        </div>
+      </div>
+    `;
+
+    this.modalEl.querySelector('#btn-close-modal')?.addEventListener('click', () => this.closeModal());
+    this.modalEl.querySelector('#btn-close-bottom')?.addEventListener('click', () => this.closeModal());
+
+    this.modalEl.querySelectorAll<HTMLButtonElement>('[data-deposit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = depositToPcBox(st, Number(btn.dataset.deposit));
+        if (res.ok) {
+          audioManager.playSfx('ui_confirm');
+          gameState.saveToStorage();
+          this.showToast(t('pcMovedToast'), 1600);
+          this.renderHud();
+          this.renderPcBoxModal();
+        } else {
+          this.showToast(t('pcLastPokemonToast'), 2000);
+        }
+      });
+    });
+
+    this.modalEl.querySelectorAll<HTMLButtonElement>('[data-withdraw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const res = withdrawFromPcBox(st, Number(btn.dataset.withdraw));
+        if (res.ok) {
+          audioManager.playSfx('ui_confirm');
+          gameState.saveToStorage();
+          this.showToast(t('pcMovedToast'), 1600);
+          this.renderHud();
+          this.renderPcBoxModal();
+        } else {
+          this.showToast(t('pcPartyFullToast'), 2000);
+        }
+      });
+    });
   }
 
   private renderMapModal(): void {

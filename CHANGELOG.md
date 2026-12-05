@@ -1,5 +1,23 @@
 # Changelog — POKÉMON AETHERIA
 
+## [v0.5.0] — 2026-12-04
+### Added
+- **Chapter 2 — Beneath the Earth (3 New Connected Maps → 8 Total):**
+  - **Everlight Plains** (`everlight_plains`): Sunlit plain north of Everlight Route 1 with wild Sandile, Numel, Trapinch, Swablu, Hippopotas, and the **Shattered Excavation Scout** (`shattered_plains_scout`).
+  - **Dunecrest City** (`dunecrest_city`): Desert oasis hub with sandstone terrain, cacti, Oasis Healer, Poké Mart, PC Box Terminal, and entrance to Dunecrest Gym.
+  - **Dunecrest Gym** (`dunecrest_gym`): Ground-type 2nd Gym led by **Fidel** (`dunecrest_gym_fidel`), featuring your fan-made **`Vs-Ground-GYM.mp3`** theme, **Sandstorm weather**, and the **Dune Badge** reward.
+- **5 New Official Dunecrest Pokémon Species (22 Total) & 7 New Moves:**
+  - Added `trapinch`, `hippopotas`, `numel`, `baltoy`, and `krokorok` (with Sandile → Krokorok evolution at Lv. 18), plus `96×96` front/back pixel-art sprites and Fidel / Mart Clerk character sprite sets.
+  - Added `mud_slap`, `sand_tomb`, `bulldoze`, `rock_slide`, `lava_plume`, `psybeam`, and `crunch`.
+- **Poké Mart Shop & PC Box Storage (`src/systems/shopAndPc.ts`, `src/ui/OverlayManager.ts`):**
+  - Buy Poké Balls, Great Balls, Potions, Super Potions, and Antidotes from Mart Clerks in Verdant Town & Dunecrest City.
+  - Deposit and withdraw Pokémon between Active Party (1–6 enforced) and PC Box via HUD or PC Terminals.
+- **Trainer Rematch System + Live Dynamic Level Scaling:** Defeated trainers (Michael, Kenny & Eci, Shattered Scout, Fidel) now offer Rematches that recalculate their team levels from your current active party average.
+- **Sandstorm Weather & Elemental Battle VFX (`src/systems/battleEngine.ts`, `src/scenes/BattleScene.ts`):**
+  - Sandstorm applies 1/16 end-of-turn chip to non-Rock/Ground/Steel Pokémon, 1.5× SpDef to Rock types, and renders blowing desert sand streaks.
+  - Added type-tailored elemental hit VFX rings/particles and earthquake screen shake for Ground/Rock moves.
+- **Canon & QA:** Locked Elite Four original names (`Pieter`, `Rico`, `Yerikho`, `Esther`); expanded Vitest suite to **17/17 passing tests**.
+
 ## [v0.4.0] — 2026-12-04
 ### Added
 - **Project Audit & Asset Integration (Parts 1 & 2):** Imported untouched design documents, approved animated sprites (`Alvaro Sprite.gif`, `Profesor Dito/idle_loop_512.gif`), `Map Aetheria.png`, all 13 fan-made BGMs, 13 core Pokémon Black & White restored BGMs (with full 97-track archive cataloged), and 40 battle/environment/move SFX from Release `Pokemon.Aetheria22.zip`.

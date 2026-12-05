@@ -110,6 +110,37 @@ export class BattleScene extends Phaser.Scene {
       g.fillStyle(0x312352, 0.9);
       g.fillEllipse(width * 0.72, 232, 310, 80);
       g.fillEllipse(width * 0.28, 382, 340, 88);
+    } else if (trainerId === 'dunecrest_gym_fidel') {
+      // Dunecrest Ground Gym Sandstorm Canyon Arena
+      g.fillGradientStyle(0x7c3f18, 0xb45309, 0xd97706, 0x92400e, 1);
+      g.fillRect(0, 0, width, height);
+      g.fillStyle(0xd9a86c, 0.95);
+      g.fillRect(0, 270, width, height - 270);
+      g.fillStyle(0xb98249, 0.95);
+      g.fillEllipse(width * 0.72, 232, 320, 82);
+      g.fillEllipse(width * 0.28, 382, 350, 90);
+      // Blowing Sandstorm streak particles
+      for (let i = 0; i < 22; i++) {
+        const streak = this.add.rectangle(
+          Phaser.Math.Between(0, width),
+          Phaser.Math.Between(40, 420),
+          Phaser.Math.Between(18, 42),
+          2,
+          0xfef3c7,
+          0.35
+        );
+        this.tweens.add({
+          targets: streak,
+          x: streak.x - 160,
+          y: streak.y + 18,
+          duration: Phaser.Math.Between(650, 1250),
+          repeat: -1,
+          onRepeat: () => {
+            streak.x = width + Phaser.Math.Between(10, 80);
+            streak.y = Phaser.Math.Between(30, 420);
+          },
+        });
+      }
     } else if (trainerId === 'verdant_gym_kenny_eci') {
       // Verdant Gym Grassy Terrain Arena
       g.fillGradientStyle(0x164e34, 0x1d6b45, 0x3b8c52, 0x1a472d, 1);
@@ -185,6 +216,10 @@ export class BattleScene extends Phaser.Scene {
       if (this.textures.exists('eci_chibi')) {
         this.add.image(width - 48, 166, 'eci_chibi').setScale(0.58).setAlpha(0.85).setDepth(3);
       }
+    }
+
+    if (trainerId === 'dunecrest_gym_fidel' && this.textures.exists('fidel_chibi')) {
+      this.add.image(width - 78, 174, 'fidel_chibi').setScale(0.75).setAlpha(0.92).setDepth(4);
     }
   }
 
@@ -560,9 +595,10 @@ export class BattleScene extends Phaser.Scene {
       if (ev.type === 'damage') {
         audioManager.playSfx(ev.moveId ? `move_${ev.moveId}` : 'hit_normal');
         if (ev.effectiveness && ev.effectiveness > 1) audioManager.playSfx('hit_super');
+        this.playMoveVfx(ev.moveId, ev.targetUid);
         this.flashHitAnimation(ev.targetUid);
         this.refreshAllSlotVisuals();
-        await this.delay(380);
+        await this.delay(420);
         continue;
       }
       if (ev.type === 'faint') {
@@ -580,18 +616,81 @@ export class BattleScene extends Phaser.Scene {
     }
   }
 
-  private flashHitAnimation(targetUid?: string): void {
-    if (!targetUid) return;
-    const findSprite = () => {
-      for (let i = 0; i < this.enemyVisuals.length; i++) {
-        if (this.engine.enemySlots[i]?.pokemon.uid === targetUid) return this.enemyVisuals[i]?.sprite;
-      }
-      for (let i = 0; i < this.playerVisuals.length; i++) {
-        if (this.engine.playerSlots[i]?.pokemon.uid === targetUid) return this.playerVisuals[i]?.sprite;
-      }
-      return undefined;
+  private findSlotSprite(uid?: string): Phaser.GameObjects.Image | undefined {
+    if (!uid) return undefined;
+    for (let i = 0; i < this.enemyVisuals.length; i++) {
+      if (this.engine.enemySlots[i]?.pokemon.uid === uid) return this.enemyVisuals[i]?.sprite;
+    }
+    for (let i = 0; i < this.playerVisuals.length; i++) {
+      if (this.engine.playerSlots[i]?.pokemon.uid === uid) return this.playerVisuals[i]?.sprite;
+    }
+    return undefined;
+  }
+
+  /**
+   * FireRed / Gen V inspired elemental battle VFX tailored by move type.
+   */
+  private playMoveVfx(moveId?: string, targetUid?: string): void {
+    const spr = this.findSlotSprite(targetUid);
+    if (!spr) return;
+    const mv = getMove(moveId ?? 'tackle');
+
+    const typeColors: Record<string, number> = {
+      fire: 0xf97316,
+      water: 0x38bdf8,
+      grass: 0x22c55e,
+      electric: 0xfacc15,
+      ground: 0xd97706,
+      rock: 0xa16207,
+      ghost: 0x8b5cf6,
+      dark: 0x4c1d95,
+      flying: 0xbae6fd,
+      psychic: 0xf472b6,
+      ice: 0x67e8f9,
+      dragon: 0x6366f1,
+      fighting: 0xef4444,
     };
-    const spr = findSprite();
+    const color = typeColors[mv.type] ?? 0xe2e8f0;
+
+    // Ground & Rock attacks trigger a crisp earthquake camera tremor!
+    if (mv.type === 'ground' || mv.type === 'rock') {
+      this.cameras.main.shake(260, 0.009);
+    }
+
+    // Expanding elemental ring
+    const ring = this.add.circle(spr.x, spr.y, 14, color, 0.35).setStrokeStyle(3, color).setDepth(28);
+    this.tweens.add({
+      targets: ring,
+      scale: 3.4,
+      alpha: 0,
+      duration: 320,
+      ease: 'Cubic.easeOut',
+      onComplete: () => ring.destroy(),
+    });
+
+    // 8 elemental burst particles radiating around the target
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI * 2 * i) / 8;
+      const dist = Phaser.Math.Between(36, 68);
+      const part =
+        mv.type === 'electric' || mv.type === 'flying'
+          ? this.add.rectangle(spr.x, spr.y, 12, 4, color, 0.95).setRotation(angle).setDepth(29)
+          : this.add.circle(spr.x, spr.y, Phaser.Math.Between(4, 7), color, 0.95).setDepth(29);
+      this.tweens.add({
+        targets: part,
+        x: spr.x + Math.cos(angle) * dist,
+        y: spr.y + Math.sin(angle) * dist - (mv.type === 'fire' ? 18 : 0),
+        alpha: 0,
+        scale: 0.3,
+        duration: 340,
+        ease: 'Quad.easeOut',
+        onComplete: () => part.destroy(),
+      });
+    }
+  }
+
+  private flashHitAnimation(targetUid?: string): void {
+    const spr = this.findSlotSprite(targetUid);
     if (!spr) return;
     this.tweens.add({
       targets: spr,
@@ -644,6 +743,16 @@ export class BattleScene extends Phaser.Scene {
           if (!st.badges.includes('Verdant Badge')) {
             st.badges.push('Verdant Badge');
             lines.push(t('badgeEarnedMsg'));
+          }
+        }
+        if (trainer.id === 'shattered_plains_scout') {
+          st.storyFlags.shatteredPlainsDone = true;
+        }
+        if (trainer.id === 'dunecrest_gym_fidel') {
+          st.storyFlags.dunecrestGymDefeated = true;
+          if (!st.badges.includes('Dune Badge')) {
+            st.badges.push('Dune Badge');
+            lines.push(t('duneBadgeEarnedMsg'));
           }
         }
       }

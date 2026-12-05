@@ -44,6 +44,8 @@ export function createNewGameState(playerName: string, appearance: PlayerAppeara
       michaelRoute1BattleDone: false,
       alvaroRoute1EncounterDone: false,
       verdantGymDefeated: false,
+      shatteredPlainsDone: false,
+      dunecrestGymDefeated: false,
     },
     defeatedTrainers: [],
     pokedexSeen: [],

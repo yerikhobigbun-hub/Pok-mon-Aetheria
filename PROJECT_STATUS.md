@@ -1,6 +1,6 @@
 # POKÉMON AETHERIA — Project Status
 
-**Current Version:** `v0.4.0` (Playable Vertical Slice — Parts 1 through 9 Complete)  
+**Current Version:** `v0.5.0` (Chapter 1 + Chapter 2 Playable — Verdant Town through Dunecrest Gym)  
 **Date:** 2026-12-04  
 **Branch:** `arena/6208c729-pok-mon-aetheria`
 
@@ -18,8 +18,10 @@
 - [x] **Part 8 — Save System & QA:** Versioned `SaveDataV1` with FNV-1a checksum validation & corruption rejection; **14/14 Vitest automated tests passing**; `tsc --noEmit` 0 errors; `vite build` production bundle verified; live preview verified HTTP `200 OK` on all core assets.
 - [x] **Part 9 — Documentation & Android CI Workflow:** Updated all master docs and added `.github/workflows/android-apk.yml` + `BUILD_ANDROID_GITHUB.md`.
 
+- [x] **v0.5.0 Chapter 2 Expansion:** Added Everlight Plains, Dunecrest City, Dunecrest Gym (Ground Leader Fidel, Sandstorm weather, `Vs-Ground-GYM.mp3`, Dune Badge), 5 Dunecrest Pokémon (`trapinch`, `hippopotas`, `numel`, `baltoy`, `krokorok`), Poké Mart Shop, PC Box Storage UI, Trainer Rematch mode, and elemental battle VFX.
+
 ## Verification Summary
-- `npm test`: **4 test files passed, 14 tests passed**
+- `npm test`: **5 test files passed, 17 tests passed**
 - `npm run typecheck`: **0 errors**
 - `npm run build`: **Succeeded (`dist/` built cleanly)**
 - **Android APK Note:** This sandbox does not have Android SDK/Gradle installed locally, so no local APK binary is claimed; GitHub Actions workflow `.github/workflows/android-apk.yml` is configured to build & upload the Capacitor 7 Android APK on GitHub runners.

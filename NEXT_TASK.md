@@ -6,10 +6,8 @@
 3. **Resolve Gym 2 / Gym 6 Leader Naming**: Confirm whether Dunecrest (Ground) and Frostpeak (Ice) should share the name `Fidel` or receive distinct names.
 - *(Resolved)* **Elite Four Canonical Names:** Confirmed as original names **Pieter** (Fire), **Rico** (Dark), **Yerikho** (Steel), **Esther** (Fairy) — never rename.
 
-## Next Development Milestone (`v0.5.0`)
-1. Expand overworld east/west from Everlight Route 1 toward **Everlight Plains** and **Dunecrest City (Gym 2 — Ground)**.
-2. Add **PC Box storage UI** for swapping Pokémon beyond 6 active party members.
-3. Expand species roster & custom pixel-art sprites for regional Gyms 2–8 and Elite Four teams.
-4. Add **Shop / Poké Mart NPC** in Verdant Town to spend trainer prize money on Poké Balls, Great Balls, Potions, and Status heals.
-5. Add **Triggerable Rematch Mode** showcasing Dynamic Trainer Level recalculation on rematch.
-6. Run `.github/workflows/android-apk.yml` on GitHub Actions to produce the downloadable Android APK artifact.
+## Next Development Milestone (`v0.6.0`)
+1. Open Pull Request & run `.github/workflows/android-apk.yml` on GitHub Actions to produce the downloadable Android `app-debug.apk`.
+2. Add **Chapter 3 — Solaris City (Gym 3 — Electric, Leader William)** using `Vs-Electric-GYM.mp3` and Electric Terrain mechanics.
+3. Add **Pokédex Seen/Caught Viewer** modal in HUD displaying sprite, types, and bilingual lore descriptions for all 22+ species.
+4. Expand **Professor Dito & Alvaro Chapter 2 cutscene** after defeating Fidel (sending Dunecrest mineral samples back to Professor Dito's Lab).

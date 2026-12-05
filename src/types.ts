@@ -202,6 +202,8 @@ export interface StoryFlags {
   michaelRoute1BattleDone: boolean;
   alvaroRoute1EncounterDone: boolean;
   verdantGymDefeated: boolean;
+  shatteredPlainsDone?: boolean;
+  dunecrestGymDefeated?: boolean;
   knowsPokemon?: boolean;
 }
 
