@@ -34,8 +34,19 @@ function clampVolume(v: unknown, fallback: number): number {
   return Math.max(0, Math.min(1, Math.round(v * 100) / 100));
 }
 
+function getSafeLocalStorage(): Storage | undefined {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+    return typeof localStorage !== 'undefined' ? localStorage : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function loadSettings(storage?: Storage): GameSettings {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  const store = storage ?? getSafeLocalStorage();
   const detected: LanguageCode = detectDeviceLanguage();
   const base: GameSettings = { ...DEFAULT_SETTINGS, language: detected };
 
@@ -90,7 +101,7 @@ export function updateSettings(patch: Partial<GameSettings>, storage?: Storage):
   currentSettings = next;
   setLanguage(next.language);
 
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  const store = storage ?? getSafeLocalStorage();
   if (store) {
     try {
       store.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));

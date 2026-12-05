@@ -115,8 +115,19 @@ export function validateSaveData(raw: unknown): { valid: true; data: SaveDataV1 
   return { valid: true, data: obj as unknown as SaveDataV1 };
 }
 
+function getSafeLocalStorage(): Storage | undefined {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+    return typeof localStorage !== 'undefined' ? localStorage : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function saveGame(state: SaveDataV1, storage?: Storage): { ok: boolean; error?: string } {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  const store = storage ?? getSafeLocalStorage();
   if (!store) return { ok: false, error: 'Storage unavailable' };
 
   try {
@@ -138,7 +149,7 @@ export function saveGame(state: SaveDataV1, storage?: Storage): { ok: boolean; e
 }
 
 export function loadGame(storage?: Storage): { ok: true; data: SaveDataV1 } | { ok: false; reason: string } {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  const store = storage ?? getSafeLocalStorage();
   if (!store) return { ok: false, reason: 'Storage unavailable' };
 
   try {
@@ -160,8 +171,12 @@ export function hasValidSave(storage?: Storage): boolean {
 }
 
 export function clearSave(storage?: Storage): void {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+  const store = storage ?? getSafeLocalStorage();
   if (store) {
-    store.removeItem(SAVE_STORAGE_KEY);
+    try {
+      store.removeItem(SAVE_STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors in restricted iframes
+    }
   }
 }

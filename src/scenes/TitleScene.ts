@@ -160,7 +160,6 @@ export class TitleScene extends Phaser.Scene {
         fontSize: '15px',
         fontStyle: 'bold',
         color: '#ecfdf5',
-        letterSpacing: 3,
       })
       .setOrigin(0.5)
       .setDepth(20);
