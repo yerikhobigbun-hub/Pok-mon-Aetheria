@@ -1,7 +1,8 @@
 export const ID_STRINGS = {
   // Title & Menus
   gameTitle: 'POKÉMON AETHERIA',
-  gameSubtitle: 'Legenda Di Atas Awan • v0.6.0 (All 8 Gyms & League)',
+  gameSubtitle: 'AETHERIA VERSION',
+  pressAnyButton: 'TEKAN TOMBOL APA SAJA UNTUK LANJUT',
   newGame: 'Permainan Baru',
   continueGame: 'Lanjutkan',
   settings: 'Pengaturan',

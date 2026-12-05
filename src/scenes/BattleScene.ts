@@ -243,10 +243,10 @@ export class BattleScene extends Phaser.Scene {
    */
   private drawFeaturedTrainerSprites(width: number, _height: number, trainerId?: string): void {
     if (trainerId === 'shattered_lab_raid' && this.textures.exists('dito_fullbody_sheet')) {
-      const dito = this.add.sprite(78, 396, 'dito_fullbody_sheet').setScale(0.56).setOrigin(0.5, 1).setDepth(4);
+      const dito = this.add.sprite(84, 412, 'dito_fullbody_sheet').setScale(0.46).setOrigin(0.5, 1).setDepth(4);
       if (this.anims.exists('dito_fullbody_idle')) dito.play('dito_fullbody_idle');
       this.add
-        .text(78, 404, 'Prof. Dito (ALLY)', {
+        .text(84, 420, 'Prof. Dito (ALLY)', {
           fontSize: '11px',
           fontStyle: 'bold',
           color: '#e0f2fe',
@@ -259,8 +259,8 @@ export class BattleScene extends Phaser.Scene {
 
     if (trainerId === 'alvaro_route1' && this.textures.exists('alvaro_fullbody_sheet')) {
       const alvaro = this.add
-        .sprite(width - 82, 236, 'alvaro_fullbody_sheet')
-        .setScale(0.52)
+        .sprite(width - 84, 248, 'alvaro_fullbody_sheet')
+        .setScale(0.44)
         .setOrigin(0.5, 1)
         .setFlipX(true)
         .setDepth(4);
@@ -268,35 +268,35 @@ export class BattleScene extends Phaser.Scene {
     }
 
     if (trainerId === 'verdant_gym_kenny_eci') {
-      if (this.textures.exists('kenny_chibi')) {
-        this.add.image(width - 102, 162, 'kenny_chibi').setScale(0.58).setAlpha(0.85).setDepth(3);
+      if (this.textures.exists('kenny_fullbody')) {
+        this.add.image(width - 118, 224, 'kenny_fullbody').setOrigin(0.5, 1).setScale(0.82).setAlpha(0.94).setDepth(3);
       }
-      if (this.textures.exists('eci_chibi')) {
-        this.add.image(width - 48, 166, 'eci_chibi').setScale(0.58).setAlpha(0.85).setDepth(3);
+      if (this.textures.exists('eci_fullbody')) {
+        this.add.image(width - 48, 228, 'eci_fullbody').setOrigin(0.5, 1).setScale(0.82).setAlpha(0.94).setDepth(3);
       }
     }
 
-    if (trainerId === 'dunecrest_gym_fidel' && this.textures.exists('fidel_chibi')) {
-      this.add.image(width - 78, 174, 'fidel_chibi').setScale(0.75).setAlpha(0.92).setDepth(4);
-    }
-
-    // Generic opponent portrait for Gyms 3-8, Elite Four (Pieter, Rico, Yerikho, Esther), and Champion
-    const genericLeaders: Record<string, string> = {
-      solaris_gym_william: 'william_chibi',
-      coralbay_gym_arel: 'arel_chibi',
-      nocturne_gym_dion: 'dion_chibi',
-      frostpeak_gym_fidel: 'fidel_chibi',
-      hanamori_gym_cessa: 'cessa_chibi',
-      kingsguard_gym_levin: 'levin_chibi',
-      e4_pieter: 'pieter_chibi',
-      e4_rico: 'rico_chibi',
-      e4_yerikho: 'yerikho_chibi',
-      e4_esther: 'esther_chibi',
-      aetheria_champion: 'champion_chibi',
+    // Official Gen 5 Black & White Trainer sprites for all Gym Leaders, Rivals, Grunts, Elite Four & Champion
+    const bwTrainerMap: Record<string, string> = {
+      rival_michael_route1: 'michael_fullbody',
+      shattered_lab_raid: 'shattered_grunt_fullbody',
+      shattered_plains_scout: 'shattered_grunt_fullbody',
+      dunecrest_gym_fidel: 'fidel_fullbody',
+      solaris_gym_william: 'william_fullbody',
+      coralbay_gym_arel: 'arel_fullbody',
+      nocturne_gym_dion: 'dion_fullbody',
+      frostpeak_gym_fidel: 'fidel_ice_fullbody',
+      hanamori_gym_cessa: 'cessa_fullbody',
+      kingsguard_gym_levin: 'levin_fullbody',
+      e4_pieter: 'pieter_fullbody',
+      e4_rico: 'rico_fullbody',
+      e4_yerikho: 'yerikho_fullbody',
+      e4_esther: 'esther_fullbody',
+      aetheria_champion: 'champion_fullbody',
     };
-    const leaderTex = trainerId ? genericLeaders[trainerId] : undefined;
+    const leaderTex = trainerId ? bwTrainerMap[trainerId] : undefined;
     if (leaderTex && this.textures.exists(leaderTex)) {
-      this.add.image(width - 78, 174, leaderTex).setScale(0.75).setAlpha(0.92).setDepth(4);
+      this.add.image(width - 82, 232, leaderTex).setOrigin(0.5, 1).setScale(0.92).setAlpha(0.96).setDepth(4);
     }
   }
 
@@ -332,7 +332,7 @@ export class BattleScene extends Phaser.Scene {
   ): SlotVisual {
     const sprite = this.add
       .image(spriteX, spriteY, 'pkmn_charmander_front')
-      .setScale(isEnemy ? 1.7 : 1.95)
+      .setScale(isEnemy ? 2.15 : 2.4)
       .setDepth(10);
 
     const boxBg = this.add
@@ -670,8 +670,12 @@ export class BattleScene extends Phaser.Scene {
   private async playBattleEvents(events: BattleEventLog[]): Promise<void> {
     for (const ev of events) {
       if (ev.type === 'damage') {
-        audioManager.playSfx(ev.moveId ? `move_${ev.moveId}` : 'hit_normal');
+        if (ev.moveId) {
+          audioManager.playSfx(`move_${ev.moveId}`);
+        }
         if (ev.effectiveness && ev.effectiveness > 1) audioManager.playSfx('hit_super');
+        else if (ev.effectiveness && ev.effectiveness < 1) audioManager.playSfx('hit_weak');
+        else if (!ev.moveId) audioManager.playSfx('hit_normal');
         this.playMoveVfx(ev.moveId, ev.targetUid);
         this.flashHitAnimation(ev.targetUid);
         this.refreshAllSlotVisuals();

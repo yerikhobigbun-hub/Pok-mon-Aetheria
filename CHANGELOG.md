@@ -1,5 +1,12 @@
 # Changelog — POKÉMON AETHERIA
 
+## [v0.6.1] — 2026-12-04 (Authentic Gen 5 Media, Emerald Title Screen, VN Close-Up & Exact SFX)
+### Changed & Fixed
+- **Pokémon Emerald-Style Title Screen (`src/scenes/TitleScene.ts`)**: Replaced the character-cluttered title screen with an authentic Pokémon Emerald opening featuring deep emerald storm skies, drifting clouds, lightning glints, official Black & White **Rayquaza** centerpiece, metallic `POKÉMON AETHERIA` emblem, blinking **"Press any button to continue" / "Tekan tombol apa saja untuk lanjut"**, white flash transition, and B&W-inspired main menu.
+- **Official Pokémon Black & White Sprites (38 Pokémon + 20 Trainers)**: Replaced all placeholder Pokémon & non-Dito/Alvaro Trainer sprites with genuine Gen 5 **Pokémon Black & White** front/back `96×96` Pokémon sprites and official Gen 5 Trainer battle/portrait sprites (`hilbert`, `hilda`, `cheren`, `cilan`, `gardenia`, `plasmagrunt`, `nurse`, `clerk`, `clay`, `brycen`, `volkner`, `marlon`, `morty`, `caitlin`, `drayden`, `flint`, `grimsley`, `steven`, `valerie`, `cynthia`).
+- **Professor Dito & Alvaro Visual Novel Close-Up (`src/systems/VisualNovelStage.ts`, `src/scenes/OverworldScene.ts`)**: Re-extracted Dito (`idle_loop_512.gif`) and Alvaro (`Alvaro Sprite.gif`) at crisp `320×480` (12 frames, nearest-neighbor) and zoomed Visual Novel framing closer to the camera (`scale 1.32×`, `yRatio 1.12`) so Dito & Alvaro present cleanly in authentic Visual Novel style.
+- **Strict 1:1 Filename-Matched Sound Effects (`src/data/musicRegistry.ts`, `src/systems/audioManager.ts`)**: Fixed wrong SFX mappings (UI clicks previously played `in-battle-ability-activate.mp3` / `stat-fall.mp3`); added dedicated crisp Pokémon-style UI SFX (`ui-click.wav`, `ui-select.wav`, `ui-cancel.wav`, `emerald-start.wav`, `pokeball-catch.wav`) and mapped every archive `.mp3` strictly to its exact filename & event (`bw-level-up.mp3` for level up, `hit-*.mp3` for damage effectiveness, `door-opening.mp3` for doors, `tall-grass.mp3` for grass, etc.).
+
 ## [v0.6.0] — 2026-12-04
 ### Fixed
 - **Live Preview Canvas Collapse & Unstyled Controls Bug:** Unified `index.html`, `src/style.css`, and `src/systems/inputBridge.ts` to use matching `#game-shell`, `#game-container` (`position: fixed; inset: 0; height: 100dvh;`), and `#touch-controls.hidden`, preventing the Phaser `<canvas>` from collapsing to `0px` and hiding touch controls until active gameplay.

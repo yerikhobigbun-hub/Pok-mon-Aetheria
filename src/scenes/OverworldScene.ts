@@ -651,7 +651,7 @@ export class OverworldScene extends Phaser.Scene {
 
     if (npc.kind === 'story_dito') {
       // Standard Lab dialogue uses Professor Dito's CHIBI visual novel sprite (Part 2.5!)
-      this.vnStage?.enter('dito', { variant: 'chibi', slot: 'center', mirrored: false });
+      this.vnStage?.enter('dito', { variant: 'fullbody', slot: 'center', mirrored: false });
       if (!st.storyFlags.starterChosen) {
         await this.say('Professor Dito', t('ditoLabWelcome1'));
         await this.say('Professor Dito', t('ditoLabWelcome2'));
@@ -737,10 +737,10 @@ export class OverworldScene extends Phaser.Scene {
     const alreadyDefeated = st.defeatedTrainers.includes(trainer.id);
 
     if (charB) {
-      this.vnStage?.enter(charA, { variant: 'chibi', slot: 'left', mirrored: false });
-      this.vnStage?.enter(charB, { variant: 'chibi', slot: 'right', mirrored: true });
+      this.vnStage?.enter(charA, { variant: 'fullbody', slot: 'left', mirrored: false });
+      this.vnStage?.enter(charB, { variant: 'fullbody', slot: 'right', mirrored: true });
     } else {
-      this.vnStage?.enter(charA, { variant: 'chibi', slot: 'center' });
+      this.vnStage?.enter(charA, { variant: 'fullbody', slot: 'center' });
     }
 
     // Rematch mode: showcases live Dynamic Trainer Level recalculation against current party!
@@ -802,7 +802,7 @@ export class OverworldScene extends Phaser.Scene {
 
     // Professor Dito enters using his ORIGINAL FULL-BODY animated sprite (Part 2.5!)
     this.vnStage?.enter('dito', { variant: 'fullbody', slot: 'left', mirrored: false, highlighted: true });
-    this.vnStage?.enter('shattered_grunt', { variant: 'chibi', slot: 'right', mirrored: true, highlighted: false });
+    this.vnStage?.enter('shattered_grunt', { variant: 'fullbody', slot: 'right', mirrored: true, highlighted: false });
 
     await this.say(null, t('ditoLabPostStarter1'));
     this.vnStage?.focusSpeaker('dito');

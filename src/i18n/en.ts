@@ -3,7 +3,8 @@ import type { TranslationKey } from './id';
 export const EN_STRINGS: Record<TranslationKey, string> = {
   // Title & Menus
   gameTitle: 'POKÉMON AETHERIA',
-  gameSubtitle: 'A Legend Above the Clouds • v0.6.0 (All 8 Gyms & League)',
+  gameSubtitle: 'AETHERIA VERSION',
+  pressAnyButton: 'PRESS ANY BUTTON TO CONTINUE',
   newGame: 'New Game',
   continueGame: 'Continue',
   settings: 'Settings',

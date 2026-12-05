@@ -69,17 +69,18 @@ export class BootScene extends Phaser.Scene {
       this.load.image(`pkmn_${sp.id}_back`, `/${sp.backSprite}`);
     }
 
-    // 3. Load Untouched Region Map
+    // 3. Load Untouched Region Map & extra Frostpeak Ice Trainer sprite
     this.load.image('map_aetheria', '/assets/maps/map_aetheria.png');
+    this.load.image('fidel_ice_fullbody', '/assets/sprites/characters/fidel_ice_fullbody.png');
   }
 
   public create(): void {
-    // Register full-body idle animations for Professor Dito and Alvaro
+    // Register full-body idle animations for Professor Dito and Alvaro (12 crisp frames @ 320x480)
     if (this.textures.exists('dito_fullbody_sheet') && !this.anims.exists('dito_fullbody_idle')) {
       this.anims.create({
         key: 'dito_fullbody_idle',
-        frames: this.anims.generateFrameNumbers('dito_fullbody_sheet', { start: 0, end: 7 }),
-        frameRate: 5,
+        frames: this.anims.generateFrameNumbers('dito_fullbody_sheet', { start: 0, end: 11 }),
+        frameRate: 7,
         repeat: -1,
       });
     }
@@ -87,8 +88,8 @@ export class BootScene extends Phaser.Scene {
     if (this.textures.exists('alvaro_fullbody_sheet') && !this.anims.exists('alvaro_fullbody_idle')) {
       this.anims.create({
         key: 'alvaro_fullbody_idle',
-        frames: this.anims.generateFrameNumbers('alvaro_fullbody_sheet', { start: 0, end: 7 }),
-        frameRate: 5,
+        frames: this.anims.generateFrameNumbers('alvaro_fullbody_sheet', { start: 0, end: 11 }),
+        frameRate: 7,
         repeat: -1,
       });
     }

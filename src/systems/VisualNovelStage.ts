@@ -66,11 +66,23 @@ export class VisualNovelStageController {
     const x = Math.round(this.viewport.width * ratioX);
 
     const heightScale = Math.max(0.55, Math.min(1.25, this.viewport.height / 640));
-    const useFullBodyScale = variant === 'fullbody' && Boolean(cfg.fullBodySprite || cfg.fullBodySheet);
-    const baseScale = useFullBodyScale ? 0.92 : 1.35;
-    const scale = Math.round(baseScale * heightScale * 1000) / 1000;
+    const isAnimatedVnHero = variant === 'fullbody' && Boolean(cfg.fullBodySheet);
+    const isBwTrainerPortrait = variant === 'fullbody' && !cfg.fullBodySheet && Boolean(cfg.fullBodySprite);
 
-    const yRatio = useFullBodyScale ? 0.77 : 0.73;
+    let baseScale = 1.35;
+    let yRatio = 0.78;
+    if (isAnimatedVnHero) {
+      // Close-up Visual Novel framing for Professor Dito & Alvaro:
+      // Brings them close to the camera right behind the dialogue box (waist-to-head prominence!)
+      baseScale = 1.32;
+      yRatio = 1.12;
+    } else if (isBwTrainerPortrait) {
+      // Official Gen 5 Black & White 160x160 Trainer portrait framing
+      baseScale = 1.9;
+      yRatio = 0.82;
+    }
+
+    const scale = Math.round(baseScale * heightScale * 1000) / 1000;
     const y = Math.round(this.viewport.height * yRatio);
     return { x, y, scale };
   }

@@ -2,22 +2,39 @@ import { getBgmById, SFX_REGISTRY, type MusicTrackEntry } from '../data/musicReg
 import { getSettings, onSettingsChange } from './settings';
 import type { GameSettings } from '../types';
 
+// Strict 1:1 SFX mapping matching each audio file's exact purpose and filename
 const SFX_ALIASES: Record<string, string> = {
+  // UI interactions -> dedicated UI SFX files (never battle/ability SFX!)
+  ui_click: 'sfx_ui_click',
+  ui_confirm: 'sfx_ui_click',
+  ui_select: 'sfx_ui_select',
+  ui_cancel: 'sfx_ui_cancel',
+  emerald_start: 'sfx_emerald_start',
+  // Battle hit effectiveness -> exact hit-*.mp3 files
   hit_normal: 'sfx_hit_normal',
   hit_super: 'sfx_hit_super',
   hit_weak: 'sfx_hit_weak',
+  // Battle states & actions -> exact in-battle-*.mp3 / stat-*.mp3 / status-*.mp3 files
   faint: 'sfx_faint',
   heal: 'sfx_heal_hp',
+  heal_status: 'sfx_heal_status',
+  low_hp: 'sfx_low_hp',
+  switch: 'sfx_switch',
+  pokeball_throw: 'sfx_switch',
+  catch_success: 'sfx_pokeball_catch',
+  flee: 'sfx_flee',
+  level_up: 'sfx_level_up',
+  stat_rise: 'sfx_stat_rise',
+  stat_fall: 'sfx_stat_fall',
+  status_burn: 'sfx_status_burn',
+  status_freeze: 'sfx_status_freeze',
+  status_para: 'sfx_status_para',
+  status_poison: 'sfx_status_poison',
+  ability: 'sfx_ability',
+  item: 'sfx_item',
+  // Environment -> exact door-opening.mp3 & tall-grass.mp3
   door: 'sfx_door',
   grass: 'sfx_grass',
-  switch: 'sfx_switch',
-  flee: 'sfx_flee',
-  pokeball_throw: 'sfx_switch',
-  catch_success: 'sfx_heal_status',
-  level_up: 'sfx_stat_rise',
-  ui_confirm: 'sfx_ability',
-  ui_select: 'sfx_item',
-  ui_cancel: 'sfx_stat_fall',
 };
 
 /**
@@ -113,9 +130,7 @@ export class AudioManager {
       SFX_ALIASES[sfxId] ??
       (sfxId.startsWith('move_') ? `sfx_${sfxId}` : sfxId);
 
-    const entry =
-      SFX_REGISTRY.find((e) => e.id === resolvedId) ??
-      SFX_REGISTRY.find((e) => e.id === 'sfx_hit_normal');
+    const entry = SFX_REGISTRY.find((e) => e.id === resolvedId);
     if (!entry) return;
 
     try {

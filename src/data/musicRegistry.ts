@@ -20,7 +20,7 @@ export interface MusicTrackEntry {
 export interface SfxEntry {
   id: string;
   bundledPath: string;
-  category: 'battle' | 'ability' | 'environment' | 'move';
+  category: 'battle' | 'ability' | 'environment' | 'move' | 'ui';
 }
 
 export const FANMADE_TRACKS: MusicTrackEntry[] = [
@@ -297,6 +297,14 @@ export const BW_ARCHIVE_CATALOG_COUNT = 97;
 export const ALL_BUNDLED_BGM: MusicTrackEntry[] = [...FANMADE_TRACKS, ...BUNDLED_BW_TRACKS];
 
 export const SFX_REGISTRY: SfxEntry[] = [
+  // UI & Menu SFX (exact filename match: ui-click / ui-select / ui-cancel / emerald-start)
+  { id: 'sfx_ui_click', bundledPath: 'assets/audio/sfx/ui-click.wav', category: 'ui' },
+  { id: 'sfx_ui_select', bundledPath: 'assets/audio/sfx/ui-select.wav', category: 'ui' },
+  { id: 'sfx_ui_cancel', bundledPath: 'assets/audio/sfx/ui-cancel.wav', category: 'ui' },
+  { id: 'sfx_emerald_start', bundledPath: 'assets/audio/sfx/emerald-start.wav', category: 'ui' },
+  { id: 'sfx_pokeball_catch', bundledPath: 'assets/audio/sfx/pokeball-catch.wav', category: 'battle' },
+  { id: 'sfx_level_up', bundledPath: 'assets/audio/bgm/bw/bw-level-up.mp3', category: 'battle' },
+  // Battle, Ability, Environment & Move SFX (strict 1:1 with exact archive filenames)
   { id: 'sfx_hit_normal', bundledPath: 'assets/audio/sfx/hit-normal-damage.mp3', category: 'battle' },
   { id: 'sfx_hit_super', bundledPath: 'assets/audio/sfx/hit-super-effective.mp3', category: 'battle' },
   { id: 'sfx_hit_weak', bundledPath: 'assets/audio/sfx/hit-weak-not-very-effective.mp3', category: 'battle' },
