@@ -1,0 +1,421 @@
+SKIP_BUDGET	191002	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hone Claws.mp3
+SKIP_BUDGET	191002	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psycho Cut.mp3
+SKIP_BUDGET	191002	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Rock Slide.mp3
+SKIP_BUDGET	191002	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sweet Kiss.mp3
+SKIP_BUDGET	191006	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Light Screen.mp3
+SKIP_BUDGET	191006	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Water Pledge.mp3
+SKIP_BUDGET	192047	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hydro Pump.mp3
+SKIP_BUDGET	193088	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Strength.mp3
+SKIP_BUDGET	193090	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Whirlwind.mp3
+SKIP_BUDGET	193093	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Aurora Beam.mp3
+SKIP_BUDGET	193094	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Magnet Bomb.mp3
+SKIP_BUDGET	193096	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Destiny Bond.mp3
+SKIP_BUDGET	193096	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psycho Shift.mp3
+SKIP_BUDGET	194130	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Chatter.mp3
+SKIP_BUDGET	194139	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dragon Rage.mp3
+SKIP_BUDGET	194139	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Water Sport.mp3
+SKIP_BUDGET	194141	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Wake Up Slap.mp3
+SKIP_BUDGET	195186	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Reflect Type.mp3
+SKIP_BUDGET	196223	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Judgment.mp3
+SKIP_BUDGET	196227	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Wide Guard.mp3
+SKIP_BUDGET	196229	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sludge Wave.mp3
+SKIP_BUDGET	197269	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Avalanche.mp3
+SKIP_BUDGET	197270	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Power Gem.mp3
+SKIP_BUDGET	197272	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Guard Swap.mp3
+SKIP_BUDGET	197274	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Miracle Eye.mp3
+SKIP_BUDGET	198196	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/In-Battle Held Item Activate.mp3
+SKIP_BUDGET	198311	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Spit Up.mp3
+SKIP_BUDGET	198317	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Poison Gas.mp3
+SKIP_BUDGET	198317	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Seed Flare.mp3
+SKIP_BUDGET	199225	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/In-Battle Health Low.mp3
+SKIP_BUDGET	199356	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Payback.mp3
+SKIP_BUDGET	199362	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Giga Drain.mp3
+SKIP_BUDGET	199364	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Thunderbolt.mp3
+SKIP_BUDGET	199364	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Water Spout.mp3
+SKIP_BUDGET	200397	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Trick.mp3
+SKIP_BUDGET	200401	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fissure.mp3
+SKIP_BUDGET	200404	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Aqua Tail.mp3
+SKIP_BUDGET	200407	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Mega Drain.mp3
+SKIP_BUDGET	200407	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Night Daze.mp3
+SKIP_BUDGET	200409	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fire Pledge.mp3
+SKIP_BUDGET	201451	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dark Pulse.mp3
+SKIP_BUDGET	201451	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fire Blast.mp3
+SKIP_BUDGET	201451	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Heal Pulse.mp3
+SKIP_BUDGET	201455	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Weather Ball.mp3
+SKIP_BUDGET	202492	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Icy Wind.mp3
+SKIP_BUDGET	203529	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Surf.mp3
+SKIP_BUDGET	203541	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Skill Swap.mp3
+SKIP_BUDGET	203543	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Soft Boiled.mp3
+SKIP_BUDGET	204574	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Wrap.mp3
+SKIP_BUDGET	204582	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Me First.mp3
+SKIP_BUDGET	204588	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Shadow Ball.mp3
+SKIP_BUDGET	204590	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Leaf Tornado.mp3
+SKIP_BUDGET	204598	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Rock Blast 2hits.mp3
+SKIP_BUDGET	205625	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Torment.mp3
+SKIP_BUDGET	205629	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Discharge.mp3
+SKIP_BUDGET	205629	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Slack Off.mp3
+SKIP_BUDGET	205634	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Aromatherapy.mp3
+SKIP_BUDGET	205635	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Seismic Toss.mp3
+SKIP_BUDGET	205636	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Ancient Power.mp3
+SKIP_BUDGET	206678	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dragon Claw.mp3
+SKIP_BUDGET	206678	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Perish Song.mp3
+SKIP_BUDGET	206680	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hydro Cannon.mp3
+SKIP_BUDGET	207722	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Ally Switch.mp3
+SKIP_BUDGET	208762	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psyshock.mp3
+SKIP_BUDGET	208768	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Energy Ball.mp3
+SKIP_BUDGET	208770	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Future Sight.mp3
+SKIP_BUDGET	209801	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Spore.mp3
+SKIP_BUDGET	209805	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Thunder.mp3
+SKIP_BUDGET	209809	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Mean Look.mp3
+SKIP_BUDGET	209811	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Power Swap.mp3
+SKIP_BUDGET	209815	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dragon Pulse.mp3
+SKIP_BUDGET	209815	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Rock Wrecker.mp3
+SKIP_BUDGET	210857	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Charge Beam.mp3
+SKIP_BUDGET	210858	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Double Edge.mp3
+SKIP_BUDGET	210858	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Muddy Water.mp3
+SKIP_BUDGET	211887	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Bide.mp3
+SKIP_BUDGET	211902	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Volt Switch.mp3
+SKIP_BUDGET	211910	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dual Chop 2hits.mp3
+SKIP_BUDGET	212936	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Charge.mp3
+SKIP_BUDGET	212946	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Aura Sphere.mp3
+SKIP_BUDGET	213980	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Round.mp3
+SKIP_BUDGET	213988	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Moonlight.mp3
+SKIP_BUDGET	213990	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Incinerate.mp3
+SKIP_BUDGET	213996	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Grass Whistle.mp3
+SKIP_BUDGET	215033	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Explosion.mp3
+SKIP_BUDGET	215035	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Worry Seed.mp3
+SKIP_BUDGET	215039	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hidden Power.mp3
+SKIP_BUDGET	216075	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Aqua Jet.mp3
+SKIP_BUDGET	216083	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Conversion 2.mp3
+SKIP_BUDGET	218168	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hurricane.mp3
+SKIP_BUDGET	218174	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Final Gambit.mp3
+SKIP_BUDGET	219205	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Spark.mp3
+SKIP_BUDGET	219208	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Attract.mp3
+SKIP_BUDGET	219213	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Synthesis.mp3
+SKIP_BUDGET	220250	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Thief.mp3
+SKIP_BUDGET	220260	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Switcheroo.mp3
+SKIP_BUDGET	220262	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Double Team.mp3
+SKIP_BUDGET	220262	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Wild Charge.mp3
+SKIP_BUDGET	221306	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Confuse Ray.mp3
+SKIP_BUDGET	221309	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Frenzy Plant.mp3
+SKIP_BUDGET	221309	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Present heal.mp3
+SKIP_BUDGET	222343	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Recover.mp3
+SKIP_BUDGET	222347	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Ice Shard.mp3
+SKIP_BUDGET	222351	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dream Eater.mp3
+SKIP_BUDGET	222351	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Powder Snow.mp3
+SKIP_BUDGET	222353	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fusion Flare.mp3
+SKIP_BUDGET	223396	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Giga Impact.mp3
+SKIP_BUDGET	223396	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Morning Sun.mp3
+SKIP_BUDGET	224433	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Inferno.mp3
+SKIP_BUDGET	224439	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Shift Gear.mp3
+SKIP_BUDGET	225103	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi alur dan aspek game/Panduan_Lengkap_Pokemon_Black_White_Unova.pdf
+SKIP_BUDGET	226545	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Icicle Spear 2hits.mp3
+SKIP_BUDGET	227560	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fly.mp3
+SKIP_BUDGET	228617	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Tail Glow.mp3
+SKIP_BUDGET	228623	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Thunder Wave.mp3
+SKIP_BUDGET	229658	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psywave.mp3
+SKIP_BUDGET	229664	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Milk Drink.mp3
+SKIP_BUDGET	229666	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Earth Power.mp3
+SKIP_BUDGET	229668	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Luster Purge.mp3
+SKIP_BUDGET	230707	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Gunk Shot.mp3
+SKIP_BUDGET	230713	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Draco Meteor.mp3
+SKIP_BUDGET	230713	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Techno Blast.mp3
+SKIP_BUDGET	231758	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Electro Ball.mp3
+SKIP_BUDGET	235933	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sky Attack.mp3
+SKIP_BUDGET	235935	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Flare Blitz.mp3
+SKIP_BUDGET	235946	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Bullet Seed 2hits.mp3
+SKIP_BUDGET	236978	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Shock Wave.mp3
+SKIP_BUDGET	238034	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Bonemerang 2hits.mp3
+SKIP_BUDGET	239068	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Tri Attack.mp3
+SKIP_BUDGET	239070	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Focus Punch.mp3
+SKIP_BUDGET	239072	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Spacial Rend.mp3
+SKIP_BUDGET	241149	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Bubble.mp3
+SKIP_BUDGET	241160	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Magma Storm.mp3
+SKIP_BUDGET	242178	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Solar Beam.mp3
+SKIP_BUDGET	242196	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Swallow.mp3
+SKIP_BUDGET	243251	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dragon Dance.mp3
+SKIP_BUDGET	244306	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Pin Missile 2hits.mp3
+SKIP_BUDGET	245333	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sky Drop.mp3
+SKIP_BUDGET	246380	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psystrike.mp3
+SKIP_BUDGET	246382	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Rock Climb.mp3
+SKIP_BUDGET	247429	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Volt Tackle.mp3
+SKIP_BUDGET	248472	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Leech Seed.mp3
+SKIP_BUDGET	249521	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Psycho Boost.mp3
+SKIP_BUDGET	251438	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Hail.mp3
+SKIP_BUDGET	251607	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Skull Bash.mp3
+SKIP_BUDGET	251607	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Superpower.mp3
+SKIP_BUDGET	252655	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Flame Charge.mp3
+SKIP_BUDGET	256835	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Searing Shot.mp3
+SKIP_BUDGET	257876	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Heart Swap.mp3
+SKIP_BUDGET	257876	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Relic Song.mp3
+SKIP_BUDGET	257892	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Roar of Time part2.mp3
+SKIP_BUDGET	263104	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Flash Cannon.mp3
+SKIP_BUDGET	266233	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sand Tomb.mp3
+SKIP_BUDGET	266239	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Frost Breath.mp3
+SKIP_BUDGET	272519	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Doom Desire part2.mp3
+SKIP_BUDGET	275627	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Sing.mp3
+SKIP_BUDGET	275639	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Heal Order.mp3
+SKIP_BUDGET	277719	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Roost.mp3
+SKIP_BUDGET	278770	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/V create.mp3
+SKIP_BUDGET	279831	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Gear Grind 2hits.mp3
+SKIP_BUDGET	280866	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Focus Blast.mp3
+SKIP_BUDGET	287134	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Bolt Strike.mp3
+SKIP_BUDGET	288174	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Glaciate.mp3
+SKIP_BUDGET	288180	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fusion Bolt.mp3
+SKIP_BUDGET	291309	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Reversal.mp3
+SKIP_BUDGET	298631	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Freeze Shock.mp3
+SKIP_BUDGET	300713	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Eruption.mp3
+SKIP_BUDGET	306985	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Blast Burn.mp3
+SKIP_BUDGET	306990	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Healing Wish.mp3
+SKIP_BUDGET	308017	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Dig.mp3
+SKIP_BUDGET	308029	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Nightmare.mp3
+SKIP_BUDGET	309994	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/In-Battle Health Low Loop.mp3
+SKIP_BUDGET	318469	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Curse.mp3
+SKIP_BUDGET	322656	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Ice Burn.mp3
+SKIP_BUDGET	323704	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Blue Flare.mp3
+SKIP_BUDGET	326841	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Fiery Dance.mp3
+SKIP_BUDGET	329980	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Feather Dance.mp3
+SKIP_BUDGET	341470	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Doom Desire.mp3
+SKIP_BUDGET	355055	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Roar of Time.mp3
+SKIP_BUDGET	378032	Pokemon Aetheria22/Moves/Moves/GEN 5 SFX - Attack Moves - BLK, WHT, BLK2, WHT2/Beat Up.mp3
+SKIP_BUDGET	405705	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi alur dan aspek game/Panduan_Pokemon_Sword_Shield_Galar.pdf
+SKIP_BUDGET	557629	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Abyssaltrench.mp3
+SKIP_BUDGET	726969	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-Electric-GYM.mp3
+SKIP_BUDGET	887057	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Mystery-Puzzle.mp3
+SKIP_BUDGET	991494	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Shattered-Ecounter.mp3
+SKIP_BUDGET	994055	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-shattered.mp3
+SKIP_BUDGET	1057682	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Rival-ecounter.mp3
+SKIP_BUDGET	1090014	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-Ground-GYM.mp3
+SKIP_BUDGET	1090014	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-Ice-GYM.mp3
+SKIP_BUDGET	1195929	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-Physic-GYM.mp3
+SKIP_BUDGET	1849616	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-Steel-GYM.mp3
+SKIP_BUDGET	1920984	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-ELITEFOURCHAMPION.mp3
+SKIP_BUDGET	1950346	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Vs-LAGENDARY.mp3
+SKIP_BUDGET	1991914	Pokemon Aetheria22/Background music_3/Background music_3/Trainers' Eyes Meet (Pokéfan) - Pokémon Black and White (Restored) [mwxFykDlb4U].mp3
+SKIP_BUDGET	3457821	Pokemon Aetheria22/Background Music/Background Music/Background music yang akan dimasukan/Nocturne-Hollowmist-city.mp3
+SKIP_BUDGET	10506050	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi Cutscene/AhaTok_mr.palkia_2092437e-fdee-44f0-941c-6637be47e974_.mp4
+SKIP_BUDGET	17256450	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi sprite/Trainer Sprite Aetheria/Profesor Dito/87TWo-qcM3K3k-QDRjk-DiyVQhQss3voxvXQrzTC1Gg (1).mp4
+SKIP_BUDGET	17256450	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi sprite/Trainer Sprite Aetheria/Profesor Dito/idle_loop_2x.mp4
+SKIP_BUDGET	33554432	Pokemon Aetheria22/Pokèmon Aetheria/Pokèmon Aetheria/Refrensi game(pokemon unbound).gba
+SKIP_RAW_AUDIO	26400	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Environment/Tall Grass.mp3
+SKIP_RAW_AUDIO	40861	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Level Up! - Pokémon Black and White (Restored) [p97CMdPo9m0].mp3
+SKIP_RAW_AUDIO	52224	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Environment/Door Opening.mp3
+SKIP_RAW_AUDIO	69027	Pokemon Aetheria22/Background music_5/Background music_5/Feeling Check： Lukewarm - Pokémon Black and White (Restored) [ieln_E6x_Ck].mp3
+SKIP_RAW_AUDIO	76941	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Obtained an Item! - Pokémon Black and White (Restored) [RzgAHU777mw].mp3
+SKIP_RAW_AUDIO	79800	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Obtained a Key Item! - Pokémon Black and White (Restored) [kW-2jm0Ybd0].mp3
+SKIP_RAW_AUDIO	85096	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Move Deleted - Pokémon Black and White (Restored) [s-TOC-PoiKg].mp3
+SKIP_RAW_AUDIO	85675	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokémon Healed - Pokémon Black and White (Restored) [ZaUNgOIvbyY].mp3
+SKIP_RAW_AUDIO	88363	Pokemon Aetheria22/Background music_3/Background music_3/Mission Failed! - Pokémon Black and White (Restored) [BFVgPrc0LCI].mp3
+SKIP_RAW_AUDIO	90017	Pokemon Aetheria22/Background music_5/Background music_5/Feeling Check - Pokémon Black and White (Restored) [9cn7oCBuIhk].mp3
+SKIP_RAW_AUDIO	92452	Pokemon Aetheria22/Background music_3/Background music_3/Received a Pokémon Egg! - Pokémon Black and White (Restored) [wVFaVLItwCM].mp3
+SKIP_RAW_AUDIO	98011	Pokemon Aetheria22/Background music_3/Background music_3/Received Props! - Pokémon Black and White (Restored) [JH3rGIOCkUM].mp3
+SKIP_RAW_AUDIO	101387	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokédex Evaluation... Not Bad! - Pokémon Black and White (Restored) [lSvth3BQQOg].mp3
+SKIP_RAW_AUDIO	101620	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Light Stone ⧸ Dark Stone - Pokémon Black and White (Restored) [igFrSiI3NGY].mp3
+SKIP_RAW_AUDIO	102354	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Obtained a TM! - Pokémon Black and White (Restored) [sSq0GuxewqU].mp3
+SKIP_RAW_AUDIO	104205	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokédex Evaluation： You're on Your Way!  - Pokémon Black and White (Restored) [QwhRKDjppWc].mp3
+SKIP_RAW_AUDIO	106215	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Status Burned.mp3
+SKIP_RAW_AUDIO	112510	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Abilities/In-Battle Ability Activate.mp3
+SKIP_RAW_AUDIO	116849	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Hit Weak Not Very Effective.mp3
+SKIP_RAW_AUDIO	118497	Pokemon Aetheria22/Background music_5/Background music_5/Feeling Check： Getting Close! - Pokémon Black and White (Restored) [fzm57BS1QZU].mp3
+SKIP_RAW_AUDIO	118758	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Status Poisoned.mp3
+SKIP_RAW_AUDIO	119779	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokédex Evaluation： You've Just Begun! - Pokémon Black and White (Restored) [WVRzU3ZdLd0].mp3
+SKIP_RAW_AUDIO	121888	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Status Frozen.mp3
+SKIP_RAW_AUDIO	125047	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Faint No Health.mp3
+SKIP_RAW_AUDIO	125222	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokédex Evaluation... Keep at It! - Pokémon Black and White (Restored) [b-7amEl23cY].mp3
+SKIP_RAW_AUDIO	125275	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Congratulations! Your Pokémon Evolved! - Pokémon Black and White (Restored) [tLwPCLQ4V5I].mp3
+SKIP_RAW_AUDIO	130412	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Hit Normal Damage.mp3
+SKIP_RAW_AUDIO	137568	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Status Paralyzed.mp3
+SKIP_RAW_AUDIO	140720	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Switch Flee Run.mp3
+SKIP_RAW_AUDIO	140885	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Heal Status Refresh.mp3
+SKIP_RAW_AUDIO	142995	Pokemon Aetheria22/Background music_5/Background music_5/Feeling Check： Perfect! - Pokémon Black and White (Restored) [VoY8QPUGh28].mp3
+SKIP_RAW_AUDIO	150124	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Heal HP Restore.mp3
+SKIP_RAW_AUDIO	151143	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Stat Rise Up.mp3
+SKIP_RAW_AUDIO	153487	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Received a League Gym Badge - Pokémon Black and White (Restored) [n3VsDKNR3XM].mp3
+SKIP_RAW_AUDIO	154864	Pokemon Aetheria22/Background music_3/Background music_3/Received BP! - Pokémon Black and White (Restored) [RahJjNBi4Jg].mp3
+SKIP_RAW_AUDIO	155317	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Stat Fall.mp3
+SKIP_RAW_AUDIO	155494	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/Hit Super Effective.mp3
+SKIP_RAW_AUDIO	156961	Pokemon Aetheria22/Background music_3/Background music_3/Mission Accomplished! - Pokémon Black and White (Restored) [VUiOthNfhWs].mp3
+SKIP_RAW_AUDIO	158551	Pokemon Aetheria22/Background music_3/Background music_3/Begin an Entralink Mission! - Pokémon Black and White (Restored) [voyRKqYQRDA].mp3
+SKIP_RAW_AUDIO	168947	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Recall Switch Pokeball.mp3
+SKIP_RAW_AUDIO	192976	Pokemon Aetheria22/Background music_5/Background music_5/Pokédex Evaluation... It's Perfect! - Pokémon Black and White (Restored) [O56kayD7Ktk].mp3
+SKIP_RAW_AUDIO	198196	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Abilities/In-Battle Held Item Activate.mp3
+SKIP_RAW_AUDIO	199225	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Health Low.mp3
+SKIP_RAW_AUDIO	309994	Pokemon Aetheria22/Pokemon Aetheria _4/Pokemon Aetheria _4/Battle/In-Battle Health Low Loop.mp3
+SKIP_RAW_AUDIO	367340	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/A New Adventure! - Pokémon Black and White (Restored) [78dSxs2taoI].mp3
+SKIP_RAW_AUDIO	597743	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/A Day of Beginnings - Pokémon Black and White (Restored) [VXmXVCc3HzM].mp3
+SKIP_RAW_AUDIO	856715	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Youngster) - Pokémon Black and White (Restored) [ql5roVllU2M].mp3
+SKIP_RAW_AUDIO	885111	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Hurry Along - Pokémon Black and White (Restored) [tr0ayBCQhG8].mp3
+SKIP_RAW_AUDIO	887580	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Backpacker) - Pokémon Black and White (Restored) [L20ESNtPuP0].mp3
+SKIP_RAW_AUDIO	898286	Pokemon Aetheria22/Background music_5/Background music_5/The Curtain for the Musical Rises! - Pokémon Black and White (Restored) [9W5yWsW_jKQ].mp3
+SKIP_RAW_AUDIO	930057	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Onward to Adventure! (Part I) - Pokémon Black and White (Restored) [briJGQKoqnM].mp3
+SKIP_RAW_AUDIO	1153353	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Cyclist) - Pokémon Black and White (Restored) [IEcs1ntPIek].mp3
+SKIP_RAW_AUDIO	1362230	Pokemon Aetheria22/Background music_3/Background music_3/N's Dragon - Pokémon Black and White (Restored) [UZCeBU0sI4g].mp3
+SKIP_RAW_AUDIO	1389357	Pokemon Aetheria22/Background music_3/Background music_3/The Dragon Awakes - Pokémon Black and White (Restored) [LaYoAKjUD08].mp3
+SKIP_RAW_AUDIO	1424778	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Coronation Day - Pokémon Black and White (Restored) [gJ9YHZk1rY4].mp3
+SKIP_RAW_AUDIO	1429259	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Scientist) - Pokémon Black and White (Restored) [l9OTd9jnuoY].mp3
+SKIP_RAW_AUDIO	1470734	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Parasol Lady) - Pokémon Black and White (Restored) [jeX3ysBJkXc].mp3
+SKIP_RAW_AUDIO	1552715	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Clerk ♂) - Pokémon Black and White (Restored) [VDaemehWuCE].mp3
+SKIP_RAW_AUDIO	1624711	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Twins) - Pokémon Black and White (Restored) [KSJ1n9C7wyo].mp3
+SKIP_RAW_AUDIO	1638628	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory! (Wild Pokémon) - Pokémon Black and White (Restored) [NRzBc7HBIA0].mp3
+SKIP_RAW_AUDIO	1647905	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Poké Transfer： Choose Your Pokémon! - Pokémon Black and White (Restored) [CFtmnYf8PPU].mp3
+SKIP_RAW_AUDIO	1662333	Pokemon Aetheria22/Background music_5/Background music_5/The Battle Subway - Pokémon Black and White (Restored) [uo4qy5bovt8].mp3
+SKIP_RAW_AUDIO	1668387	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle Subway [2nd Car] - Pokémon Black and White (Restored) [bfzGdDW4gxE].mp3
+SKIP_RAW_AUDIO	1673379	Pokemon Aetheria22/Background music_3/Background music_3/Battle Subway [3rd Car] - Pokémon Black and White (Restored) [kLqjZpBBIxw].mp3
+SKIP_RAW_AUDIO	1722609	Pokemon Aetheria22/Background music_3/Background music_3/The Pokémon League Besieged! - Pokémon Black and White (Restored) [7mg6IGWDXgU].mp3
+SKIP_RAW_AUDIO	1754110	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory! (Trainer) - Pokémon Black and White (Restored) [7Qm1GeQbRyo].mp3
+SKIP_RAW_AUDIO	1777885	Pokemon Aetheria22/Background music_3/Background music_3/Trainers' Eyes Meet (Ace Trainer) - Pokémon Black and White (Restored) [dlI9omXVwZI].mp3
+SKIP_RAW_AUDIO	1791899	Pokemon Aetheria22/Background music_3/Background music_3/Trainers' Eyes Meet (Gentleman) - Pokémon Black and White (Restored) [Y2nBCx-CeDI].mp3
+SKIP_RAW_AUDIO	1839271	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/A Tight Spot During Battle! - Pokémon Black and White (Restored) [8VchkUjVlLE].mp3
+SKIP_RAW_AUDIO	1877023	Pokemon Aetheria22/Background music_5/Background music_5/Musical： ＂Exciting Nimbasa＂ - Pokémon Black and White (Restored) [6UyTlyNa2i8].mp3
+SKIP_RAW_AUDIO	1946310	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Lass) - Pokémon Black and White (Restored) [zyQJ6sI8CgI].mp3
+SKIP_RAW_AUDIO	2009409	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Psychic) - Pokémon Black and White (Restored) [n4nVHb8Uc6E].mp3
+SKIP_RAW_AUDIO	2027758	Pokemon Aetheria22/Background music_3/Background music_3/Ghetsis' Ambitions - Pokémon Black and White (Restored) [iTP3y2ze30w].mp3
+SKIP_RAW_AUDIO	2109556	Pokemon Aetheria22/Background music_5/Background music_5/Musical： ＂Forest Stroll＂ - Pokémon Black and White (Restored) [l1VrWE1fox8].mp3
+SKIP_RAW_AUDIO	2166606	Pokemon Aetheria22/Background music_5/Background music_5/Musical： ＂A Sweet Soirée＂ - Pokémon Black and White (Restored) [wkUvhRkeS4s].mp3
+SKIP_RAW_AUDIO	2189617	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Prisoner to a Formula - Pokémon Black and White (Restored) [9P6fnWezSNY].mp3
+SKIP_RAW_AUDIO	2217920	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Dragonspiral Tower Top Floor - Pokémon Black and White (Restored) [LuNJ43UAOcc].mp3
+SKIP_RAW_AUDIO	2280742	Pokemon Aetheria22/Background music_5/Background music_5/Musical： ＂Stardom＂ - Pokémon Black and White (Restored) [CsTbEKCOgEs].mp3
+SKIP_RAW_AUDIO	2357366	Pokemon Aetheria22/Background music_3/Background music_3/Spin Trade - Pokémon Black and White (Restored) [fQzsLuE8sKA].mp3
+SKIP_RAW_AUDIO	2378351	Pokemon Aetheria22/Background music_5/Background music_5/Victory! (Champion) - Pokémon Black and White (Restored) [iK0PxboJeE0].mp3
+SKIP_RAW_AUDIO	2431439	Pokemon Aetheria22/Background music_3/Background music_3/Someone's Entralink - Pokémon Black and White (Restored) [mXrmMzw-7oY].mp3
+SKIP_RAW_AUDIO	2447680	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Title Screen - Pokémon Black and White (Restored) [sT5ZBEr_-kw].mp3
+SKIP_RAW_AUDIO	2496047	Pokemon Aetheria22/Background music_5/Background music_5/Dress Up with Props - Pokémon Black and White (Restored) [u0daXi5PyZ4].mp3
+SKIP_RAW_AUDIO	2536214	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Evolution  - Pokémon Black and White (Restored) [HkDS1FeDfdI].mp3
+SKIP_RAW_AUDIO	2780633	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Hurry Along 2 - Pokémon Black and White (Restored) [nNNvlwO8x9k].mp3
+SKIP_RAW_AUDIO	2883092	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/There's Trouble! - Pokémon Black and White (Restored) [EgyF-DK1Tq8].mp3
+SKIP_RAW_AUDIO	2947393	Pokemon Aetheria22/Background music_3/Background music_3/The Pokémon Child, N - Pokémon Black and White (Restored) [hHMIJgtJ3_U].mp3
+SKIP_RAW_AUDIO	2987344	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Poké Transfer： Catch Your Pokémon! - Pokémon Black and White (Restored) [m7yXkNLkFhQ].mp3
+SKIP_RAW_AUDIO	2991853	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Team Plasma) - Pokémon Black and White (Restored) [SLAjiFtYRLg].mp3
+SKIP_RAW_AUDIO	3036203	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Trainers' Eyes Meet (Roughneck) - Pokémon Black and White (Restored) [LTLjxW12VZY].mp3
+SKIP_RAW_AUDIO	3051162	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Bianca's Theme - Pokémon Black and White (Restored) [8LWJ6_9k4Fw].mp3
+SKIP_RAW_AUDIO	3055801	Pokemon Aetheria22/Background music_5/Background music_5/Congratulations on Entering the Hall of Fame! - Pokémon Black and White (Restor [xyoud2Q61b8].mp3
+SKIP_RAW_AUDIO	3135852	Pokemon Aetheria22/Background music_5/Background music_5/Challenging a Battle Competition - Pokémon Black and White (Restored) [wRfdHRTM_98].mp3
+SKIP_RAW_AUDIO	3412222	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Shopping Mall Nine - Pokémon Black and White (Restored) [6XTfwQ3Va4s].mp3
+SKIP_RAW_AUDIO	3420862	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Poké Transfer Lab - Pokémon Black and White (Restored) [3T6c4QP67_g].mp3
+SKIP_RAW_AUDIO	3529962	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Cheren's Theme - Pokémon Black and White (Restored) [zqud2IwK58E].mp3
+SKIP_RAW_AUDIO	3561314	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory! (Team Plasma) - Pokémon Black and White (Restored) [RM9-CIWzdTo].mp3
+SKIP_RAW_AUDIO	3601530	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Cedric Juniper - Pokémon Black and White (Restored) [5TqHmvDuHtA].mp3
+SKIP_RAW_AUDIO	3856026	Pokemon Aetheria22/Background music_3/Background music_3/Looker's Theme - Pokémon Black and White (Restored) [xEow-yNHn3k].mp3
+SKIP_RAW_AUDIO	3975078	Pokemon Aetheria22/Background music_3/Background music_3/Accumula Town [no accomp.] - Pokémon Black and White (Restored) [-1xc7kfX85o].mp3
+SKIP_RAW_AUDIO	3975078	Pokemon Aetheria22/Background music_5/Background music_5/Accumula Town [no accomp.] - Pokémon Black and White (Restored) [-1xc7kfX85o] (1).mp3
+SKIP_RAW_AUDIO	4030362	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Champion Alder - Pokémon Black and White (Restored) [GU7AqF-JXfI].mp3
+SKIP_RAW_AUDIO	4107422	Pokemon Aetheria22/Background music_3/Background music_3/Black City - Pokémon Black and White (Restored) [PNhz54gGnLE].mp3
+SKIP_RAW_AUDIO	4122085	Pokemon Aetheria22/Background music_3/Background music_3/Game Sync - Pokémon Black and White (Restored) [BvJmzvUr7Yg].mp3
+SKIP_RAW_AUDIO	4125401	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Striaton City - Pokémon Black and White (Restored) [PlbDzLUib-g].mp3
+SKIP_RAW_AUDIO	4135003	Pokemon Aetheria22/Background music_5/Background music_5/Pokémon Center - Pokémon Black and White (Restored) [kv28inHL9Oo].mp3
+SKIP_RAW_AUDIO	4141972	Pokemon Aetheria22/Background music_3/Background music_3/Accumula Town [no drums] - Pokémon Black and White (Restored) [sfoDwN9e-YI].mp3
+SKIP_RAW_AUDIO	4273823	Pokemon Aetheria22/Background music_3/Background music_3/The Pokémon League - Pokémon Black and White (Restored) [qtnpiNU8J7s].mp3
+SKIP_RAW_AUDIO	4319515	Pokemon Aetheria22/Background music_5/Background music_5/Cynthia's Theme - Pokémon Black and White (Restored) [BNVbL5aMlMg].mp3
+SKIP_RAW_AUDIO	4347303	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Nuvema Town - Pokémon Black and White (Restored) [3CsnRs-kph0].mp3
+SKIP_RAW_AUDIO	4347303	Pokemon Aetheria22/Background music_3/Background music_3/Nuvema Town - Pokémon Black and White (Restored) [3CsnRs-kph0] (1).mp3
+SKIP_RAW_AUDIO	4491697	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory! (Gym Leader) - Pokémon Black and White (Restored) [J933ej1msLc].mp3
+SKIP_RAW_AUDIO	4557066	Pokemon Aetheria22/Background music_3/Background music_3/Route 1 [Alt.] - Pokémon Black and White (Restored) [meFX21VQThM].mp3
+SKIP_RAW_AUDIO	4586779	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Skyarrow Bridge - Pokémon Black and White (Restored) [P2Htt3SP2wM].mp3
+SKIP_RAW_AUDIO	4612605	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Professor Juniper - Pokémon Black and White (Restored) [pr95RoiUvME].mp3
+SKIP_RAW_AUDIO	4649996	Pokemon Aetheria22/Background music_5/Background music_5/Route 4 (Winter) - Pokémon Black and White (Restored) [lRFFL6crGEM].mp3
+SKIP_RAW_AUDIO	4700911	Pokemon Aetheria22/Background music_3/Background music_3/GTS - Pokémon Black and White (Restored) [WPU02qNOBe8].mp3
+SKIP_RAW_AUDIO	4719219	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Route 4 (Winter) [Alt.] - Pokémon Black and White (Restored) [ZjSGAPHEZRo].mp3
+SKIP_RAW_AUDIO	4782974	Pokemon Aetheria22/Background music_3/Background music_3/Ending ＂Onward to Our Own Futures＂ - Pokémon Black and White (Restored) [I5fzDr9frxw].mp3
+SKIP_RAW_AUDIO	4833172	Pokemon Aetheria22/Background music_3/Background music_3/Accumula Town [no piano] - Pokémon Black and White (Restored) [LoFakkuwR_I].mp3
+SKIP_RAW_AUDIO	4896088	Pokemon Aetheria22/Background music_5/Background music_5/Mystery Gift - Pokémon Black and White (Restored) [Jg1qOYeke9Y].mp3
+SKIP_RAW_AUDIO	4910393	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Accumula Town - Pokémon Black and White (Restored) [rlHSROqpzJw].mp3
+SKIP_RAW_AUDIO	4989077	Pokemon Aetheria22/Background music_3/Background music_3/Nintendo Wi-Fi Connection - Pokémon Black and White (Restored) [7iLRABNHkm8].mp3
+SKIP_RAW_AUDIO	5000307	Pokemon Aetheria22/Background music_5/Background music_5/Route 2 (Spring) [Alt.] - Pokémon Black and White (Restored) [bkUKTSMlpf8] (1).mp3
+SKIP_RAW_AUDIO	5000307	Pokemon Aetheria22/Background music_5/Background music_5/Route 2 (Spring) [Alt.] - Pokémon Black and White (Restored) [bkUKTSMlpf8].mp3
+SKIP_RAW_AUDIO	5008796	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Chargestone Cave - Pokémon Black and White (Restored) [8BL-Sp1i3eU].mp3
+SKIP_RAW_AUDIO	5011587	Pokemon Aetheria22/Background music_5/Background music_5/Route 2 (Summer) [Alt.] - Pokémon Black and White (Restored) [1pEmWTP-F2M].mp3
+SKIP_RAW_AUDIO	5017148	Pokemon Aetheria22/Background music_3/Background music_3/Route 2 (Autumn) - Pokémon Black and White (Restored) [FPCPr6geLuQ].mp3
+SKIP_RAW_AUDIO	5025116	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Route 2 (Summer) - Pokémon Black and White (Restored) [Sw0RR4aJMEM].mp3
+SKIP_RAW_AUDIO	5033852	Pokemon Aetheria22/Background music_5/Background music_5/Route 2 (Spring) - Pokémon Black and White (Restored) [2nEJjayeHNc].mp3
+SKIP_RAW_AUDIO	5080728	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Team Plasma Appears! - Pokémon Black and White (Restored) [iEJ1MiodJp0].mp3
+SKIP_RAW_AUDIO	5101939	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Tubeline Bridge - Pokémon Black and White (Restored) [FKcWRsu1nSs].mp3
+SKIP_RAW_AUDIO	5128747	Pokemon Aetheria22/Background music_5/Background music_5/Musical Theater - Pokémon Black and White (Restored) [ws3KRrHBBEY].mp3
+SKIP_RAW_AUDIO	5131385	Pokemon Aetheria22/Background music_5/Background music_5/Team Rocket!？ - Pokémon Black and White (Restored) [2kk3zX7ETxU].mp3
+SKIP_RAW_AUDIO	5178224	Pokemon Aetheria22/Background music_5/Background music_5/Surf - Pokémon Black and White (Restored) [2ppLICD-dB8].mp3
+SKIP_RAW_AUDIO	5193496	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Cold Storage - Pokémon Black and White (Restored) [b445LBeZNPg].mp3
+SKIP_RAW_AUDIO	5263818	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Driftveil City - Pokémon Black and White (Restored) [pK2eA4fxWXs].mp3
+SKIP_RAW_AUDIO	5281720	Pokemon Aetheria22/Background music_3/Background music_3/White Forest - Pokémon Black and White (Restored) [FKSmuZyjjEk].mp3
+SKIP_RAW_AUDIO	5434856	Pokemon Aetheria22/Background music_5/Background music_5/A Ferris Wheel Ride Together - Pokémon Black and White (Restored) [W0kr73wlyBY].mp3
+SKIP_RAW_AUDIO	5483042	Pokemon Aetheria22/Background music_3/Background music_3/Chargestone Cave (B1F) - Pokémon Black and White (Restored) [u_Onv1XPDJQ].mp3
+SKIP_RAW_AUDIO	5608705	Pokemon Aetheria22/Background music_3/Background music_3/Undella Town (Summer) - Pokémon Black and White (Restored) [MXQxXk9KBss].mp3
+SKIP_RAW_AUDIO	5632630	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Let's Go Together! - Pokémon Black and White (Restored) [vAhdC2QoTrI].mp3
+SKIP_RAW_AUDIO	5635768	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Pokémon Gym - Pokémon Black and White (Restored) [3mLoqXonMqk].mp3
+SKIP_RAW_AUDIO	5640100	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory Lies Before You! - Pokémon Black and White (Restored) [_wWc2hXlZ_Y].mp3
+SKIP_RAW_AUDIO	5647205	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Cheren ⧸ Bianca) - Pokémon Black and White (Restored) [LNgLpfVXF1A].mp3
+SKIP_RAW_AUDIO	5715243	Pokemon Aetheria22/Background music_3/Background music_3/Victory Road [1st Room] - Pokémon Black and White (Restored) [zKHESoVXnFM].mp3
+SKIP_RAW_AUDIO	5766322	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Onward to Adventure! (Part II) - Pokémon Black and White (Restored) [lA8LxzBuhXI].mp3
+SKIP_RAW_AUDIO	5806608	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Juniper Pokémon Lab - Pokémon Black and White (Restored) [809xk92MIec].mp3
+SKIP_RAW_AUDIO	5876903	Pokemon Aetheria22/Background music_5/Background music_5/Icirrus City [Alt.] - Pokémon Black and White (Restored) [3nsnAxRH98c].mp3
+SKIP_RAW_AUDIO	5920226	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Chargestone Cave (B2F) - Pokémon Black and White (Restored) [Ttg0Zb6hRDQ].mp3
+SKIP_RAW_AUDIO	5989703	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/An Unwavering Heart - Pokémon Black and White (Restored) [fBt9maz_s0g].mp3
+SKIP_RAW_AUDIO	6133814	Pokemon Aetheria22/Background music_3/Background music_3/N's Castle - Pokémon Black and White (Restored) [t9e-ZmJUP_E].mp3
+SKIP_RAW_AUDIO	6243315	Pokemon Aetheria22/Background music_3/Background music_3/Victory Road [5th Room] - Pokémon Black and White (Restored) [emiHKEPMSkA].mp3
+SKIP_RAW_AUDIO	6247192	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Icirrus City - Pokémon Black and White (Restored) [6ISkNiMGSwg].mp3
+SKIP_RAW_AUDIO	6257379	Pokemon Aetheria22/Background music_3/Background music_3/Victory Road [6th Room] - Pokémon Black and White (Restored) [y1cQPps1SSo].mp3
+SKIP_RAW_AUDIO	6272155	Pokemon Aetheria22/Background music_3/Background music_3/The Royal Unova - Pokémon Black and White (Restored) [PSKh4tsz6ks].mp3
+SKIP_RAW_AUDIO	6278003	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Bicycle - Pokémon Black and White (Restored) [Su2uzS-vHSI].mp3
+SKIP_RAW_AUDIO	6321425	Pokemon Aetheria22/Background music_5/Background music_5/Lacunosa Town - Pokémon Black and White (Restored) [MaXjNY30MrQ].mp3
+SKIP_RAW_AUDIO	6324867	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory Road [3rd Room] - Pokémon Black and White (Restored) [VjLBCMJC01I].mp3
+SKIP_RAW_AUDIO	6366140	Pokemon Aetheria22/Background music_5/Background music_5/Marvelous Bridge - Pokémon Black and White (Restored) [QcoUr3yP1xU].mp3
+SKIP_RAW_AUDIO	6467955	Pokemon Aetheria22/Background music_3/Background music_3/Victory Road [7th Room] - Pokémon Black and White (Restored) [hzr9dUnttEs].mp3
+SKIP_RAW_AUDIO	6522040	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Victory Road - Pokémon Black and White (Restored) [0o_zgyPcYq0].mp3
+SKIP_RAW_AUDIO	6784765	Pokemon Aetheria22/Background music_3/Background music_3/Entralink - Pokémon Black and White (Restored) [EaqhCY57lzg].mp3
+SKIP_RAW_AUDIO	6854648	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Gate - Pokémon Black and White (Restored) [5XxpK-oSd8s].mp3
+SKIP_RAW_AUDIO	6867357	Pokemon Aetheria22/Background music_5/Background music_5/Route 12 (Winter) - Pokémon Black and White (Restored) [AMp83jdl_5M].mp3
+SKIP_RAW_AUDIO	6904032	Pokemon Aetheria22/Background music_3/Background music_3/Embracing One's Duty - Pokémon Black and White (Restored) [HawfVvxrVNs].mp3
+SKIP_RAW_AUDIO	6911325	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Route 12 (Spring) - Pokémon Black and White (Restored) [Y8b1oDPDN_g].mp3
+SKIP_RAW_AUDIO	6915929	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Castelia City - Pokémon Black and White (Restored) [fZk4HPbsFc8].mp3
+SKIP_RAW_AUDIO	6922749	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Route 12 (Summer) - Pokémon Black and White (Restored) [ci6xBAsSm_g].mp3
+SKIP_RAW_AUDIO	7007230	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Dragonspiral Tower - Pokémon Black and White (Restored) [yVnhwlPAI2w].mp3
+SKIP_RAW_AUDIO	7102843	Pokemon Aetheria22/Background music_5/Background music_5/Lostlorn Forest - Pokémon Black and White (Restored) [8thiloEvp9I].mp3
+SKIP_RAW_AUDIO	7238200	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Relic Castle - Pokémon Black and White (Restored) [z-kjBr9SrHo].mp3
+SKIP_RAW_AUDIO	7289194	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Strong Wild Pokémon) - Pokémon Black and White (Restored) [7Zhi40j45aI].mp3
+SKIP_RAW_AUDIO	7433800	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Nimbasa City - Pokémon Black and White (Restored) [j5Urfe9lnyE].mp3
+SKIP_RAW_AUDIO	7477533	Pokemon Aetheria22/Background music_5/Background music_5/Route 12 (Autumn) - Pokémon Black and White (Restored) [qoTEV2wkjKc].mp3
+SKIP_RAW_AUDIO	7614814	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Champion) - Pokémon Black and White (Restored) [GMhT_cZqwcw].mp3
+SKIP_RAW_AUDIO	7621179	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Wild Pokémon) - Pokémon Black and White (Restored) [G6uPZvwUeF4].mp3
+SKIP_RAW_AUDIO	7626903	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (N) - Pokémon Black and White (Restored) [eE8W2e2wuuE].mp3
+SKIP_RAW_AUDIO	7996991	Pokemon Aetheria22/Background music_3/Background music_3/Anville Town [Alt.] - Pokémon Black and White (Restored) [99bHfh1uf0E].mp3
+SKIP_RAW_AUDIO	8275579	Pokemon Aetheria22/Background music_3/Background music_3/Global Terminal - Pokémon Black and White (Restored) [cFzl9yjZUl4].mp3
+SKIP_RAW_AUDIO	8279512	Pokemon Aetheria22/Background music_5/Background music_5/Anville Town - Pokémon Black and White (Restored) [y08o_jDvgAs].mp3
+SKIP_RAW_AUDIO	8380435	Pokemon Aetheria22/Background music_3/Background music_3/Undella Town (Autumn ⧸ Winter ⧸ Spring) - Pokémon Black and White (Restored) [LyXNG6aNQYQ] (1).mp3
+SKIP_RAW_AUDIO	8380435	Pokemon Aetheria22/Background music_3/Background music_3/Undella Town (Autumn ⧸ Winter ⧸ Spring) - Pokémon Black and White (Restored) [LyXNG6aNQYQ].mp3
+SKIP_RAW_AUDIO	8793902	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Dreamyard  - Pokémon Black and White (Restored) [FNdEbljCrLA].mp3
+SKIP_RAW_AUDIO	9161560	Pokemon Aetheria22/Background music_3/Background music_3/Gear Station - Pokémon Black and White (Restored) [w7O_J8axRgA].mp3
+SKIP_RAW_AUDIO	9476249	Pokemon Aetheria22/Background music_5/Background music_5/Abyssal Ruins - Pokémon Black and White (Restored) [ifu2L4PeV7o].mp3
+SKIP_RAW_AUDIO	9586509	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Cynthia) - Pokémon Black and White (Restored) [-KjwcuGCg-4].mp3
+SKIP_RAW_AUDIO	9641852	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Dreamyard [B1F]  - Pokémon Black and White (Restored) [IMCaTdeQ6h0].mp3
+SKIP_RAW_AUDIO	9682164	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [vocals + square] - Pokémon Black and White (Restored) [delTpVcIhU4].mp3
+SKIP_RAW_AUDIO	9742869	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [vocals + guitar + square] - Pokémon Black and White (Restored) [hgoXK5XOqw8].mp3
+SKIP_RAW_AUDIO	9742869	Pokemon Aetheria22/Background music_5/Background music_5/Village Bridge [vocals + guitar + square] - Pokémon Black and White (Restored) [hgoXK5XOqw8] (1).mp3
+SKIP_RAW_AUDIO	9786895	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [no accomp.] - Pokémon Black and White (Restored) [woFLR5peKbs].mp3
+SKIP_RAW_AUDIO	9903339	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Village Bridge [vocals] - Pokémon Black and White (Restored) [TyAv29imKL8].mp3
+SKIP_RAW_AUDIO	9937620	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Village Bridge [vocals + guitar] - Pokémon Black and White (Restored) [d-jKqLxX_Tw].mp3
+SKIP_RAW_AUDIO	9972555	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [square] - Pokémon Black and White (Restored) [jr1ZMdEDDDQ].mp3
+SKIP_RAW_AUDIO	10008804	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Village Bridge [guitar + square] - Pokémon Black and White (Restored) [SqtzXo9Qf6Q].mp3
+SKIP_RAW_AUDIO	10093465	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [vocals + square + beatboxing] - Pokémon Black and White (Restor [msr8oFviJto].mp3
+SKIP_RAW_AUDIO	10133634	Pokemon Aetheria22/Background music_5/Background music_5/Village Bridge - Pokémon Black and White (Restored) [Pk75v7001Q0].mp3
+SKIP_RAW_AUDIO	10262044	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [beatbox] - Pokémon Black and White (Restored) [hpBADFkhBoU].mp3
+SKIP_RAW_AUDIO	10283197	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [vocals + beatbox] - Pokémon Black and White (Restored) [oIhfLeMB37A].mp3
+SKIP_RAW_AUDIO	10297366	Pokemon Aetheria22/Background music_3/Background music_3/Village Bridge [vocals + guitar + beatbox] - Pokémon Black and White (Restored) [xxqPCaSPA5U].mp3
+SKIP_RAW_AUDIO	10307204	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Dreamyard [B2F]  - Pokémon Black and White (Restored) [oiBCkSulqMo].mp3
+SKIP_RAW_AUDIO	10396462	Pokemon Aetheria22/Background music_5/Background music_5/Village Bridge [guitar + beatbox + square] - Pokémon Black and White (Restored) [1dZZdNN5QHU].mp3
+SKIP_RAW_AUDIO	10400293	Pokemon Aetheria22/Background music_5/Background music_5/Village Bridge [beatbox + square] - Pokémon Black and White (Restored) [1wryMBIooe8].mp3
+SKIP_RAW_AUDIO	10559707	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Mistralton City - Pokémon Black and White (Restored) [2dZDawOZrsI].mp3
+SKIP_RAW_AUDIO	10708128	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Gym Leader) - Pokémon Black and White (Restored) [VOC5FHX1J2g].mp3
+SKIP_RAW_AUDIO	10750896	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Gym Leader) - Pokémon Black and White (Restored) [6rDP0UpWmM4].mp3
+SKIP_RAW_AUDIO	10785732	Pokemon Aetheria22/Background music_3/Background music_3/Farewell - Pokémon Black and White (Restored) [636_kCK4x-8].mp3
+SKIP_RAW_AUDIO	10992960	Pokemon Aetheria22/Background music_3/Background music_3/Battle! (Elite Four) - Pokémon Black and White (Restored) [FcRqbEplEk4].mp3
+SKIP_RAW_AUDIO	11223073	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Team Plasma) - Pokémon Black and White (Restored) [sgb7Xh1tNpI].mp3
+SKIP_RAW_AUDIO	11522303	Pokemon Aetheria22/Background music_3/Background music_3/Nacrene City [Alt.] - Pokémon Black and White (Restored) [lPh2q4n4lvI].mp3
+SKIP_RAW_AUDIO	11595928	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Nacrene City - Pokémon Black and White (Restored) [ICbLb5BXksk].mp3
+SKIP_RAW_AUDIO	11947680	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Driftveil Drawbridge - Pokémon Black and White (Restored) [AvSj3CW6oMI].mp3
+SKIP_RAW_AUDIO	12402719	Pokemon Aetheria22/Background music_3/Background music_3/Decisive Battle! (N)- Pokémon Black and White (Restored) [rv-nbym4Gn4].mp3
+SKIP_RAW_AUDIO	13093256	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Legendary Pokémon) - Pokémon Black and White (Restored) [RI7LfSQcHjA].mp3
+SKIP_RAW_AUDIO	13490881	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Opelucid City (White) - Pokémon Black and White (Restored) [z-uRunWMd4c].mp3
+SKIP_RAW_AUDIO	13561252	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Subway Trainer) - Pokémon Black and White (Restored) [ecmkKj7KkdU].mp3
+SKIP_RAW_AUDIO	13783053	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Battle! (Trainer) - Pokémon Black and White (Restored) [ZaoaL6HKdp8].mp3
+SKIP_RAW_AUDIO	14658693	Pokemon Aetheria22/Background music_3/Background music_3/Battle! (Ghetsis) - Pokémon Black and White (Restored) [lxr_TYtCcoU].mp3
+SKIP_RAW_AUDIO	15885121	Pokemon Aetheria22/Background Music/Background Music/Backrgound music biasa/Opelucid City (Black) - Pokémon Black and White (Restored) [zpLFsNKK60k].mp3
+SKIP_RAW_AUDIO	16651388	Pokemon Aetheria22/Background music_5/Background music_5/Battle! (Kyurem) - Pokémon Black and White (Restored) [PyuLIAFVWic].mp3
+SKIP_RAW_AUDIO	16911415	Pokemon Aetheria22/Background music_3/Background music_3/Battle! (Reshiram ⧸ Zekrom) - Pokémon Black and White (Restored) [FPeV2ynEs9o].mp3
